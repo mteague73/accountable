@@ -113,7 +113,7 @@ Each activity shows its type, description, date and time, the contact and deal i
 - Drag a card to any place in any column. The figures change as soon as it lands.
 - **By keyboard:** Tab to a card, press Space to pick it up, use the arrow keys to move it, then Space to drop it or Esc to cancel. Enter opens the deal. Moves are announced to screen readers.
 - Each column has an Add deal button that opens the deal form at that stage, with today as the close date for Won and Lost. The new card goes to the top.
-- All six columns fit side by side at 1440 pixels wide. On narrower windows the board scrolls sideways. Each column scrolls on its own, with its heading in view.
+- All six columns fit side by side in windows from 1280 pixels wide. In narrower ones the whole page scrolls sideways, not the board, because the drag and drop library doesn't support a scrolling column inside a scrolling board. Each column scrolls on its own, with its heading in view.
 - If a move can't be saved, the card goes back and a message says so.
 
 ### Forms
