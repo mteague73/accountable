@@ -61,14 +61,14 @@ Links to the five sections are on every screen, with the current one marked. The
 | Deals won | Bar chart of the number of deals won, for the same 12 months |
 | Open pipeline by stage | A bar for each open stage showing total value, with expected revenue as the solid part |
 | Sales funnel | The value that reached each stage from New to Won, with its percentage of the first stage |
-| Follow-ups | Overdue first, then upcoming, soonest first. Each has its description, contact, deal, date and a Done button. |
+| Follow-ups | Overdue first, then upcoming, soonest first, with the number in each group. Each has its description, contact, deal, date and a Done button. |
 | Recent activity | The latest 10 activities and stage changes, newest first |
 
 - **How the funnel counts:** an open or won deal counts at its current stage and every stage before it. A lost deal counts up to the open stage it was in when it was lost. If it went from Won to Lost, it counts up to Negotiation. If it was added as Lost, it counts at New only.
 - Marking a follow-up done removes it from the list and shows a message with Undo.
 - Names link to the contact or deal. Months with nothing won show as zero.
 - Pointing at a chart, or moving through it with the arrow keys, shows the exact figures.
-- The four figures and the start of the follow-ups are visible without scrolling at 1440 by 900.
+- The whole dashboard fits a 1440 by 900 window. Follow-ups and recent activity scroll inside their own panels, by mouse or keyboard. In a window too short to fit everything, the page scrolls.
 
 ### Tables: Organizations, Contacts and Deals
 
@@ -161,6 +161,8 @@ Every delete asks first, says what will happen using the real names and numbers,
 |---|---|---|
 | Page | `#F0F4F5` | Midnight `#073B4C` |
 | Panels, cards, dialogs | White | Midnight |
+| Menu | Midnight | Sea Mist. The current section is the reverse. |
+| The dashboard's Won panel | Midnight | White, and Sea Mist for less important text |
 | Less important text | | `#4A6B77` |
 | Main button | Sea Green `#06D6A0` | Midnight |
 | Links | | Dark Cerulean `#0F7799` |
@@ -179,7 +181,8 @@ Every delete asks first, says what will happen using the real names and numbers,
 | Lost | Sea Mist `#CDD8DB` | Midnight |
 
 - Contact statuses use Sea Green for lead, Marigold for qualified and Coral for customer.
-- Revenue won and deals won are drawn in Midnight, the Won color.
+- Midnight is the Won color, so revenue won and deals won sit together on the Midnight panel. Their charts are drawn in white and Sea Mist.
+- Each pipeline column has its stage's color behind its heading and a pale tint of it behind its cards.
 - A stage, status or warning always has its name beside its color. Marigold and Coral are close, and the lighter colors are faint on white.
 - If Sea Green, Marigold or Coral is needed for small text, use `#037D5D`, `#966400` or `#CB380B`.
 - Every text pairing above measures at least 4.5:1, on white and on the page background.
@@ -189,11 +192,11 @@ Every delete asks first, says what will happen using the real names and numbers,
 - **Instrument Sans** for headings, labels and body text.
 - **JetBrains Mono** for figures: money, percentages, counts, dates in tables and chart axes.
 - **Instrument Serif** for the dashboard's summary line only.
-- Body text is 15 pixels and nothing is smaller than 13. All three fonts are bundled with the app.
+- Body text is 15 pixels, or 14 in the dashboard's lists. Nothing is smaller than 13. All three fonts are bundled with the app.
 
 ### Style
 
-- Panels are rounded, with no outline, no colored edge on one side and no line across the top of the page. Spacing separates them. Pipeline cards show their stage through their column's heading, not a colored stripe.
+- Panels are rounded, with no outline, no colored edge on one side and no line across the top of the page. Spacing separates them. Pipeline cards show their stage through their column's color, not a colored stripe.
 - Flat fills. At most one gradient on a screen.
 - Movement is short and only shows what changed. It's switched off for people who ask their computer for less motion.
 - Labels are short and in plain business English, with no exclamation marks.
@@ -201,13 +204,25 @@ Every delete asks first, says what will happen using the real names and numbers,
 
 ### Keyboard and screen readers
 
-- Everything can be reached and used with the keyboard, in a sensible order, with a clear Midnight outline on the selected item.
+- Everything can be reached and used with the keyboard, in a sensible order, with a clear outline on the selected item: Midnight, or Sea Mist on Midnight.
 - Dialogs keep the keyboard inside them, close with Esc, and return to where you were.
 - Each chart has a text table of its figures for screen readers.
 
 ### Chosen mockup
 
-Not chosen yet. Three mockups of the dashboard and pipeline go in `docs/mockups/`. They can differ in where the menu sits, how the dashboard is arranged, how dense it is and how boldly color is used. What each screen shows, the colors' meanings and the contrast rules stay the same. The choice and the reasons go here.
+Matt chose mockup 3's dashboard and menu with mockup 2's pipeline, on Dec 15, 2026. `docs/mockups/chosen.html` combines them, with `chosen-dashboard.png` and `chosen-pipeline.png` beside it. Build the app to match it.
+
+What the choice gives us:
+
+- **Dashboard, from `3-one-screen`:** everything at a glance on one screen. What's won is on the Midnight panel and what's open is on white.
+- **Pipeline, from `2-stage-colors`:** the stages are easy to tell apart, because each column carries its stage's color.
+
+What it costs, and how it's handled:
+
+- **Brand:** the Midnight menu, the Midnight Won panel and the tinted pipeline columns are agreed exceptions to the brand's white panels. All other panels, and every card, stay white.
+- **Hidden follow-ups:** the list can be longer than its panel, so each group shows its number.
+
+The three original mockups are kept for reference only. The mockups show the look, not the behavior: where they and this spec differ, the spec wins.
 
 ## Data
 

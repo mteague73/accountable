@@ -1,0 +1,39 @@
+/* Shared by the three mockups: the brand's fonts and the colors from docs/spec.md. */
+@font-face { font-family: "Instrument Sans"; src: url("fonts/instrument-sans-latin-wght-normal.woff2") format("woff2"); font-weight: 400 700; }
+@font-face { font-family: "Instrument Serif"; src: url("fonts/instrument-serif-latin-400-normal.woff2") format("woff2"); font-weight: 400; }
+@font-face { font-family: "JetBrains Mono"; src: url("fonts/jetbrains-mono-latin-wght-normal.woff2") format("woff2"); font-weight: 100 800; }
+
+:root {
+  --page: #F0F4F5;
+  --panel: #FFFFFF;
+  --ink: #073B4C;
+  --muted: #4A6B77;
+  --mist: #CDD8DB;
+  --link: #0F7799;
+  --alert: #D91342;
+  --main-button: #06D6A0;
+  --new: #06D6A0;
+  --qualified: #FFC145;
+  --proposal: #F78C6B;
+  --negotiation: #118AB2;
+  --won: #073B4C;
+  --lost: #CDD8DB;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--page); color: var(--ink); font: 400 15px/1.45 "Instrument Sans", sans-serif; -webkit-font-smoothing: antialiased; }
+h1, h2, h3, p, ul, ol { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+h1, h2, h3 { font-weight: 600; line-height: 1.25; }
+a { color: var(--link); text-decoration: none; }
+a:hover { text-decoration: underline; }
+button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.num { font-family: "JetBrains Mono", monospace; font-variant-ligatures: none; white-space: nowrap; }
+.serif { font-family: "Instrument Serif", serif; font-weight: 400; }
+.tag-alert { display: inline-block; background: var(--alert); color: #FFFFFF; font-size: 13px; font-weight: 600; line-height: 20px; padding: 0 7px; border-radius: 5px; }
+.late-date { color: var(--alert); }
+svg { display: block; overflow: visible; }
+svg text { font-family: "JetBrains Mono", monospace; font-size: 13px; }
+[hidden] { display: none !important; }
