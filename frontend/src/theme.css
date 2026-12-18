@@ -1,0 +1,154 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/instrument-sans/wght.css';
+@import '@fontsource/instrument-serif/latin-400.css';
+@import '@fontsource-variable/jetbrains-mono/wght.css';
+
+/* The colors in docs/spec.md, under Look. Tailwind's own colors and text sizes are switched off, so
+   nothing off-brand or too small can slip in. "static" keeps the ones only the charts use. */
+@theme static {
+  --color-*: initial;
+  --color-page: #f0f4f5;
+  --color-panel: #ffffff;
+  --color-white: #ffffff;
+  --color-ink: #073b4c;
+  --color-ink-hover: #0e4a5e;
+  --color-muted: #4a6b77;
+  --color-mist: #cdd8db;
+  --color-main: #06d6a0;
+  --color-main-hover: #05c493;
+  --color-link: #0f7799;
+  --color-info: #0f7799;
+  --color-alert: #d91342;
+  --color-alert-hover: #b80f37;
+  --color-edge: #6f868f;
+
+  /* The six stages. The plain name is for shapes, and -fill is for behind text. */
+  --color-new: #06d6a0;
+  --color-qualified: #ffc145;
+  --color-proposal: #f78c6b;
+  --color-negotiation: #118ab2;
+  --color-negotiation-fill: #0f7799;
+  --color-won: #073b4c;
+  --color-lost: #cdd8db;
+
+  /* A pale tint of each, behind the pipeline's cards. */
+  --color-new-tint: #bef4e6;
+  --color-qualified-tint: #ffefcf;
+  --color-proposal-tint: #fde1d9;
+  --color-negotiation-tint: #c1dce4;
+  --color-won-tint: #bfccd0;
+  --color-lost-tint: #e3eaec;
+
+  /* Behind the charts on the Midnight panel. */
+  --color-won-grid: #1d5062;
+  --color-won-area: #2c6072;
+
+  /* Darker shades of the three bright colors, for small text. */
+  --color-green-text: #037d5d;
+  --color-marigold-text: #966400;
+  --color-coral-text: #cb380b;
+
+  --font-sans: 'Instrument Sans Variable', sans-serif;
+  --font-serif: 'Instrument Serif', serif;
+  --font-mono: 'JetBrains Mono Variable', monospace;
+
+  --text-*: initial;
+  --text-small: 13px;
+  --text-list: 14px;
+  --text-body: 15px;
+  --text-heading: 16px;
+  --text-amount: 17px;
+  --text-large: 18px;
+  --text-column: 23px;
+  --text-figure: 25px;
+  --text-summary: 29px;
+  --text-total: 32px;
+  --text-hero: 38px;
+  --text-title: 42px;
+
+  --radius-panel: 14px;
+  --shadow-card: 0 5px 16px rgb(7 59 76 / 0.2);
+}
+
+@layer base {
+  body {
+    background: var(--color-page);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-weight: 600;
+    line-height: 1.25;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  a {
+    color: var(--color-link);
+  }
+
+  a:hover {
+    text-decoration: underline;
+  }
+
+  :focus-visible,
+  [data-focus-visible] {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 2px;
+  }
+
+  .on-dark :focus-visible,
+  .on-dark [data-focus-visible] {
+    outline-color: var(--color-mist);
+  }
+}
+
+@layer components {
+  /* Figures: money, percentages, counts and dates in tables. */
+  .num {
+    font-family: var(--font-mono);
+    font-variant-ligatures: none;
+    white-space: nowrap;
+  }
+}
+
+@layer components {
+  /* A list that scrolls inside its panel, with the scrollbar in the panel's margin. */
+  .scroller {
+    margin: 6px -14px 0 -4px;
+    min-height: 0;
+    flex: 1;
+    overflow-y: auto;
+    padding: 0 4px;
+    scrollbar-gutter: stable;
+    scrollbar-width: thin;
+    scrollbar-color: #a9bac0 transparent;
+  }
+
+  /* A pipeline column's scrolling part. The scrollbar's space is always kept, so the cards are as wide
+     with one as without. */
+  .cards {
+    scrollbar-width: thin;
+    scrollbar-color: rgb(7 59 76 / 0.35) transparent;
+    scrollbar-gutter: stable;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

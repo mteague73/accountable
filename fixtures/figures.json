@@ -1,0 +1,181 @@
+[
+  {
+    "name": "no deals at all",
+    "today": "2026-12-15",
+    "deals": [],
+    "open": { "count": 0, "value": 0, "expected": 0 },
+    "stages": {
+      "new": { "count": 0, "value": 0, "expected": 0 },
+      "qualified": { "count": 0, "value": 0, "expected": 0 },
+      "proposal": { "count": 0, "value": 0, "expected": 0 },
+      "negotiation": { "count": 0, "value": 0, "expected": 0 },
+      "won": { "count": 0, "value": 0, "expected": 0 },
+      "lost": { "count": 0, "value": 0, "expected": 0 }
+    },
+    "late": 0,
+    "won_by_month": {},
+    "funnel": { "new": [0, 0], "qualified": [0, 0], "proposal": [0, 0], "negotiation": [0, 0], "won": [0, 0] }
+  },
+  {
+    "name": "one or more deals at every stage, with probabilities set by hand",
+    "today": "2026-12-15",
+    "deals": [
+      { "stage": "new", "value": 18500, "probability": 10, "close_date": "2027-02-12" },
+      { "stage": "new", "value": 9200, "probability": 10, "close_date": "2026-12-15" },
+      { "stage": "qualified", "value": 58000, "probability": 35, "close_date": "2026-12-14" },
+      { "stage": "proposal", "value": 29000, "probability": 40, "close_date": "2027-01-29" },
+      { "stage": "negotiation", "value": 72000, "probability": 75, "close_date": "2026-11-30" },
+      { "stage": "won", "value": 61000, "probability": 100, "close_date": "2026-12-09" },
+      { "stage": "won", "value": 46000, "probability": 100, "close_date": "2026-11-24" },
+      { "stage": "won", "value": 31500, "probability": 100, "close_date": "2026-11-17" },
+      { "stage": "lost", "value": 45000, "probability": 0, "close_date": "2026-11-12", "lost_from": "proposal" }
+    ],
+    "open": { "count": 5, "value": 186700, "expected": 88670 },
+    "stages": {
+      "new": { "count": 2, "value": 27700, "expected": 2770 },
+      "qualified": { "count": 1, "value": 58000, "expected": 20300 },
+      "proposal": { "count": 1, "value": 29000, "expected": 11600 },
+      "negotiation": { "count": 1, "value": 72000, "expected": 54000 },
+      "won": { "count": 3, "value": 138500, "expected": 138500 },
+      "lost": { "count": 1, "value": 45000, "expected": 0 }
+    },
+    "late": 2,
+    "won_by_month": { "2026-11": [77500, 2], "2026-12": [61000, 1] },
+    "funnel": {
+      "new": [370200, 100],
+      "qualified": [342500, 93],
+      "proposal": [284500, 77],
+      "negotiation": [210500, 57],
+      "won": [138500, 37]
+    }
+  },
+  {
+    "name": "expected revenue that ends in exactly half a dollar rounds up",
+    "today": "2026-12-15",
+    "deals": [
+      { "stage": "new", "value": 5, "probability": 10, "close_date": "2027-01-01" },
+      { "stage": "qualified", "value": 10, "probability": 25, "close_date": "2027-01-01" },
+      { "stage": "proposal", "value": 1, "probability": 50, "close_date": "2027-01-01" },
+      { "stage": "negotiation", "value": 2, "probability": 75, "close_date": "2027-01-01" }
+    ],
+    "open": { "count": 4, "value": 18, "expected": 5 },
+    "stages": {
+      "new": { "count": 1, "value": 5, "expected": 1 },
+      "qualified": { "count": 1, "value": 10, "expected": 3 },
+      "proposal": { "count": 1, "value": 1, "expected": 1 },
+      "negotiation": { "count": 1, "value": 2, "expected": 2 },
+      "won": { "count": 0, "value": 0, "expected": 0 },
+      "lost": { "count": 0, "value": 0, "expected": 0 }
+    },
+    "late": 0,
+    "won_by_month": {},
+    "funnel": { "new": [18, 100], "qualified": [13, 72], "proposal": [3, 17], "negotiation": [2, 11], "won": [0, 0] }
+  },
+  {
+    "name": "amounts just under half a dollar round down, after adding up and not before",
+    "today": "2026-12-15",
+    "deals": [
+      { "stage": "new", "value": 3, "probability": 16, "close_date": "2027-01-01" },
+      { "stage": "new", "value": 3, "probability": 16, "close_date": "2027-01-01" },
+      { "stage": "new", "value": 3, "probability": 16, "close_date": "2027-01-01" }
+    ],
+    "open": { "count": 3, "value": 9, "expected": 1 },
+    "stages": {
+      "new": { "count": 3, "value": 9, "expected": 1 },
+      "qualified": { "count": 0, "value": 0, "expected": 0 },
+      "proposal": { "count": 0, "value": 0, "expected": 0 },
+      "negotiation": { "count": 0, "value": 0, "expected": 0 },
+      "won": { "count": 0, "value": 0, "expected": 0 },
+      "lost": { "count": 0, "value": 0, "expected": 0 }
+    },
+    "late": 0,
+    "won_by_month": {},
+    "funnel": { "new": [9, 100], "qualified": [0, 0], "proposal": [0, 0], "negotiation": [0, 0], "won": [0, 0] }
+  },
+  {
+    "name": "wins across a new year, with months where nothing was won",
+    "today": "2027-01-31",
+    "deals": [
+      { "stage": "won", "value": 1000, "probability": 100, "close_date": "2027-01-31" },
+      { "stage": "won", "value": 2000, "probability": 100, "close_date": "2027-01-01" },
+      { "stage": "won", "value": 4000, "probability": 100, "close_date": "2026-12-31" },
+      { "stage": "won", "value": 8000, "probability": 100, "close_date": "2026-02-01" },
+      { "stage": "won", "value": 16000, "probability": 100, "close_date": "2026-01-31" },
+      { "stage": "lost", "value": 32000, "probability": 0, "close_date": "2026-12-31", "lost_from": "new" }
+    ],
+    "open": { "count": 0, "value": 0, "expected": 0 },
+    "stages": {
+      "new": { "count": 0, "value": 0, "expected": 0 },
+      "qualified": { "count": 0, "value": 0, "expected": 0 },
+      "proposal": { "count": 0, "value": 0, "expected": 0 },
+      "negotiation": { "count": 0, "value": 0, "expected": 0 },
+      "won": { "count": 5, "value": 31000, "expected": 31000 },
+      "lost": { "count": 1, "value": 32000, "expected": 0 }
+    },
+    "late": 0,
+    "won_by_month": { "2026-02": [8000, 1], "2026-12": [4000, 1], "2027-01": [3000, 2] },
+    "funnel": {
+      "new": [63000, 100],
+      "qualified": [31000, 49],
+      "proposal": [31000, 49],
+      "negotiation": [31000, 49],
+      "won": [31000, 49]
+    }
+  },
+  {
+    "name": "lost deals count up to the stage they were lost from",
+    "today": "2026-12-15",
+    "deals": [
+      { "stage": "lost", "value": 100, "probability": 0, "close_date": "2026-06-03", "lost_from": "new" },
+      { "stage": "lost", "value": 200, "probability": 0, "close_date": "2026-06-03", "lost_from": "qualified" },
+      { "stage": "lost", "value": 400, "probability": 0, "close_date": "2026-06-03", "lost_from": "negotiation" },
+      { "stage": "lost", "value": 800, "probability": 0, "close_date": "2026-06-03", "lost_from": "won" },
+      { "stage": "lost", "value": 1600, "probability": 0, "close_date": "2026-06-03", "lost_from": null }
+    ],
+    "open": { "count": 0, "value": 0, "expected": 0 },
+    "stages": {
+      "new": { "count": 0, "value": 0, "expected": 0 },
+      "qualified": { "count": 0, "value": 0, "expected": 0 },
+      "proposal": { "count": 0, "value": 0, "expected": 0 },
+      "negotiation": { "count": 0, "value": 0, "expected": 0 },
+      "won": { "count": 0, "value": 0, "expected": 0 },
+      "lost": { "count": 5, "value": 3100, "expected": 0 }
+    },
+    "late": 0,
+    "won_by_month": {},
+    "funnel": {
+      "new": [3100, 100],
+      "qualified": [1400, 45],
+      "proposal": [1200, 39],
+      "negotiation": [1200, 39],
+      "won": [0, 0]
+    }
+  },
+  {
+    "name": "the largest values allowed stay exact",
+    "today": "2028-02-29",
+    "deals": [
+      { "stage": "negotiation", "value": 999999999, "probability": 99, "close_date": "2028-02-29" },
+      { "stage": "negotiation", "value": 999999999, "probability": 99, "close_date": "2028-02-28" },
+      { "stage": "won", "value": 999999999, "probability": 100, "close_date": "2028-02-29" }
+    ],
+    "open": { "count": 2, "value": 1999999998, "expected": 1979999998 },
+    "stages": {
+      "new": { "count": 0, "value": 0, "expected": 0 },
+      "qualified": { "count": 0, "value": 0, "expected": 0 },
+      "proposal": { "count": 0, "value": 0, "expected": 0 },
+      "negotiation": { "count": 2, "value": 1999999998, "expected": 1979999998 },
+      "won": { "count": 1, "value": 999999999, "expected": 999999999 },
+      "lost": { "count": 0, "value": 0, "expected": 0 }
+    },
+    "late": 1,
+    "won_by_month": { "2028-02": [999999999, 1] },
+    "funnel": {
+      "new": [2999999997, 100],
+      "qualified": [2999999997, 100],
+      "proposal": [2999999997, 100],
+      "negotiation": [2999999997, 100],
+      "won": [999999999, 33]
+    }
+  }
+]
