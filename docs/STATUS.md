@@ -34,6 +34,7 @@
   - An Undo on a follow-up that can't be saved says so, even after leaving the dashboard.
   - `.mcp.json` names an exact version of the Playwright MCP server, 0.0.88, and no longer takes whichever is newest.
 - **Docs ready for future changes:** on Dec 18, 2026, `docs/spec.md` was rewritten to describe the whole product as it stands, checked against the code, and it's now the authority instead of the intent. Each change has a folder, `docs/changes/<branch name>/`, with its `intent.md` and `plan.md`, and the MVP's are in `docs/changes/mvp/`. `AGENTS.md` and `docs/review.md` match. No code changed.
+- **Coding standards linked:** on Dec 18, 2026, `AGENTS.md` points to `docs/STANDARDS.md`, and `docs/review.md` has a pass that checks each change against it. No code changed.
 
 ### Checked by hand on Dec 16, 2026
 
