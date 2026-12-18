@@ -15,19 +15,20 @@ export function FollowUps({ followUps: { overdue, upcoming } }: Props) {
   const save = useSaveActivity();
   const list = useRef<HTMLDivElement>(null);
 
-  const mark = (activity: Activity, follow_up_done: boolean) =>
-    save.mutate(
-      { id: activity.id, fields: { follow_up_done } },
-      {
-        onSuccess: () => {
-          if (!follow_up_done) return;
-          // Its button is about to go, so the keyboard stays with the list.
-          list.current?.focus();
-          tell(`Marked done: ${activity.description}`, { action: { label: 'Undo', run: () => mark(activity, false) } });
-        },
-        onError: (error) => tell(messageOf(error), { problem: true }),
-      },
-    );
+  // Waits for the save itself. What's given to `mutate` isn't called once the dashboard has gone, and Undo
+  // can be pressed on any screen.
+  const mark = async (activity: Activity, follow_up_done: boolean) => {
+    try {
+      await save.mutateAsync({ id: activity.id, fields: { follow_up_done } });
+    } catch (error) {
+      tell(messageOf(error), { problem: true });
+      return;
+    }
+    if (!follow_up_done) return;
+    // Its button is about to go, so the keyboard stays with the list.
+    list.current?.focus();
+    tell(`Marked done: ${activity.description}`, { action: { label: 'Undo', run: () => void mark(activity, false) } });
+  };
 
   const items = (activities: Activity[], isOverdue: boolean) => (
     <ul>
@@ -35,7 +36,7 @@ export function FollowUps({ followUps: { overdue, upcoming } }: Props) {
         <li key={activity.id} className="py-[5px]">
           <div className="flex items-start justify-between gap-2.5">
             <p className="text-list leading-[1.35] font-medium wrap-anywhere">{activity.description}</p>
-            <Button size="small" aria-label={`Done: ${activity.description}`} onPress={() => mark(activity, true)}>
+            <Button size="small" aria-label={`Done: ${activity.description}`} onPress={() => void mark(activity, true)}>
               Done
             </Button>
           </div>

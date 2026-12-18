@@ -329,6 +329,7 @@ They start the app with `scripts/dev.mjs` in the installed Chrome, and each file
 | `keyboard.spec.ts` | 8 | Adds, edits and deletes a contact with only the keyboard. Dialogs keep the keyboard inside and return it afterwards. |
 | `accessibility.spec.ts` | 7, 8 | An axe check for WCAG AA on every screen and dialog. No text under 13 pixels, and nothing cut off at 1280, 1440 and 1920 wide. |
 | `problems.spec.ts` | 2 | With the backend stopped, the message appears and a half-filled form keeps its text |
+| `security.spec.ts` | | A page on another port of this computer can't read, add, edit or delete anything through Vite |
 | `speed.spec.ts` | 9 | With the sample data, every screen opens and every change shows in under a second. With 3,000 of each, searching, sorting and a drop show within half a second. |
 
 ### Checks by hand

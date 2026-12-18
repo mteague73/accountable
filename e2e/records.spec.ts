@@ -145,6 +145,30 @@ test('problems are shown beside their fields, and closing a changed form asks fi
   await tableCount(page, '40 deals');
 });
 
+test('Back closes a dialog, even when it only goes to another search of the same table', async ({ page }) => {
+  await page.goto('/contacts');
+  await page.getByRole('searchbox').fill('manager');
+  await expect(page).toHaveURL(/search=manager$/);
+  const section = page.getByRole('navigation', { name: 'Sections' }).getByRole('link', { name: 'Contacts' });
+
+  // A form that was changed asks first.
+  await section.click();
+  await page.getByRole('button', { name: 'Add contact' }).click();
+  await fill(page, 'Name', 'Half typed');
+  await page.goBack();
+  await question(page).getByRole('button', { name: 'Discard changes' }).click();
+  await expect(page).toHaveURL(/search=manager$/);
+  await expect(form(page)).toHaveCount(0);
+
+  await section.click();
+  await page.getByRole('button', { name: 'Add contact' }).click();
+  await expect(form(page)).toBeVisible();
+  await page.goBack();
+  await expect(page).toHaveURL(/search=manager$/);
+  await expect(form(page)).toHaveCount(0);
+  await expect(page.getByRole('searchbox')).toHaveValue('manager');
+});
+
 test('going back to a table keeps its search, filter, sorting and page', async ({ page }) => {
   await page.goto('/contacts');
   await page.getByRole('radio', { name: /^Customer/ }).click();

@@ -76,6 +76,19 @@ test("a delete that can't be saved says so, and the record stays", async ({ page
   await expect(row(page, 'Order forms')).toBeVisible();
 });
 
+test("an Undo that can't be saved says so, even on another screen", async ({ page, expectProblems }) => {
+  expectProblems(/500/);
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Done: Chase the signed renewal' }).click();
+  await expect(message(page, 'Marked done')).toBeVisible();
+  await menu(page, 'Contacts');
+  await expect(row(page, 'Abigail Thorne')).toBeVisible();
+
+  await page.route('**/api/activities/*', (route) => route.fulfill({ status: 500, body: '' }));
+  await message(page, 'Marked done').getByRole('button', { name: 'Undo' }).click();
+  await expect(message(page, CANT_REACH)).toBeVisible();
+});
+
 test('a slow screen says it is loading', async ({ page }) => {
   for (const [address, request] of [
     ['/', 'dashboard'],

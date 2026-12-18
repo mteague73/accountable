@@ -19,6 +19,20 @@
 
 - **`npm test` checked:** on Dec 18, 2026 it ran the type checks, pytest, Vitest and Playwright, and all passed. With one failing test added to each of the three, it reported all three as failed and exited with an error. A test left marked `.only` now fails the run as well, so no test is quietly left out. `AGENTS.md` says to run it before calling work done.
 - **Matched to the mockup again:** on Dec 18, 2026, the app and `docs/mockups/chosen.html` were measured side by side with Playwright, in the same Chrome at 1440 by 900. These now line up to within a pixel: the follow-up and recent activity rows, the even spacing of the rows in "Open pipeline by stage", the month and dollar labels and the two amounts on the Revenue won chart, the month labels on Deals won, the funnel's steps and labels, and the height of the pipeline cards. Where links wrap onto a second line in Follow-ups or Recent activity, they're 24 pixels apart, which is more than the mockup shows, because WCAG 2.2 asks for that and the spec wins. The screenshots are in `.playwright-mcp/compare/`, which git ignores.
+- **Bugs from the review fixed:** on Dec 18, 2026, the branch was reviewed against `main` with `docs/review.md`. Each bug in the app now has a test that failed before its fix:
+  - Choosing another stage in the deal form and then going back no longer clears the rest of the form, and a typed close date comes back after trying Won or Lost.
+  - A dialog that was left by following a link, or by going Back, no longer opens again by itself.
+  - The Edit button in a "Moved to Won" or "Moved to Lost" message opens the deal as it is now, not as it was when the message appeared.
+  - `.claude/settings.json` now stops Claude Code reading `.env`. It had `env`, without the dot.
+- **Bugs from the second review fixed:** on Dec 18, 2026, the branch was reviewed again with the fixes above in place. Each of these also has a test that failed before its fix:
+  - A decimal point typed in a deal's value or probability is no longer dropped. `18500.00` was saved as $1,850,000, and `7.5` as 75%. Whole amounts are now read correctly, and the form refuses parts of a dollar or of a percent.
+  - The Edit button in a "Moved to Won" or "Moved to Lost" message asks before it replaces a form that has changes. It used to throw away what was typed.
+  - Pages on other `localhost` ports can't use the API any more. Vite allowed it by default, and `docs/plan.md` says no other site is given permission.
+- **Bugs from the third review fixed:** on Dec 18, 2026, the branch was reviewed once more with the fixes above in place. Each bug in the app has a test that failed before its fix:
+  - A date with only part of it filled in is refused, and closing the form asks first. A follow-up of `12/20` with no year used to be saved as no follow-up, and a close date with its day cleared was saved as another day.
+  - Going Back closes an open dialog even when it only leads to another search of the same table. "Discard changes" used to leave the form open there.
+  - An Undo on a follow-up that can't be saved says so, even after leaving the dashboard.
+  - `.mcp.json` names an exact version of the Playwright MCP server, 0.0.88, and no longer takes whichever is newest.
 
 ### Checked by hand on Dec 16, 2026
 
@@ -41,7 +55,7 @@
 
 ## Next
 
-- Do the checks above that are left, then commit the build.
+- Do the checks above that are left.
 
 ## How to run
 

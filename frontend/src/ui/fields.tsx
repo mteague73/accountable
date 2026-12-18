@@ -82,9 +82,11 @@ export function TextField({
   );
 }
 
+// Only whole numbers are saved, but a decimal point can be typed, and the form then says what's wrong. If
+// none were allowed, React Aria would drop the point and keep the digits: 18500.00 would be $1,850,000.
 const FORMATS = {
-  dollars: { style: 'currency', currency: 'USD', maximumFractionDigits: 0 },
-  percent: { style: 'unit', unit: 'percent', maximumFractionDigits: 0 },
+  dollars: { style: 'currency', currency: 'USD', minimumFractionDigits: 0, maximumFractionDigits: 2 },
+  percent: { style: 'unit', unit: 'percent', maximumFractionDigits: 2 },
 } satisfies Record<string, Intl.NumberFormatOptions>;
 
 export function NumberField({

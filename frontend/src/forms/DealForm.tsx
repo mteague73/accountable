@@ -1,9 +1,10 @@
+import { useState } from 'react';
 import { useContacts, useOrganizations, useSaveDeal } from '../api/queries';
 import type { Deal, Stage } from '../api/types';
 import { isOpen, STAGE_NAMES, STAGES, USUAL_PROBABILITY } from '../lib/stages';
 import { useToday } from '../lib/today';
 import { FormDialog } from '../ui/Dialog';
-import { DateField } from '../ui/dates';
+import { DateField, PART_OF_A_DATE } from '../ui/dates';
 import { ChoiceField, NumberField, TextField } from '../ui/fields';
 import { Picker } from '../ui/Picker';
 import { checkChoice, checkCloseDate, checkName, checkProbability, checkValue } from './checks';
@@ -59,6 +60,13 @@ export function DealForm({ deal, stage = 'new', close }: Props) {
     },
   });
 
+  const [openDate, setOpenDate] = useState<string | null>();
+  const choose = (chosen: Stage) => {
+    // Today's date takes the place of a half-typed one, which can't be brought back.
+    if (isOpen(values.stage)) setOpenDate(values.close_date === PART_OF_A_DATE ? null : values.close_date);
+    change(chooseStage(chosen, values, start, today, openDate));
+  };
+
   const isClosed = !isOpen(values.stage);
   return (
     <FormDialog
@@ -81,7 +89,7 @@ export function DealForm({ deal, stage = 'new', close }: Props) {
           choices={STAGES}
           names={STAGE_NAMES}
           {...field('stage')}
-          onChange={(chosen) => change(chooseStage(chosen, values, start, today))}
+          onChange={choose}
         />
         <NumberField label="Value" isRequired format="dollars" {...field('value')} />
         <NumberField

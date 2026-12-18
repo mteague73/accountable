@@ -13,6 +13,18 @@ test("an organization that has deals can't be deleted, and its deals are listed"
   await tableCount(page, '15 organizations');
 });
 
+test("a dialog left by following a link in it doesn't open again by itself", async ({ page }) => {
+  await page.goto('/organizations');
+  await page.getByRole('button', { name: 'Delete Saltmarsh Brewing' }).click();
+  await form(page).getByRole('link', { name: 'Cellar monitoring' }).click();
+  await expect(page.getByRole('heading', { level: 1, name: 'Cellar monitoring' })).toBeVisible();
+
+  await page.goBack();
+  // While a dialog is open, nothing behind it can be found by its role.
+  await expect(row(page, 'Saltmarsh Brewing')).toBeVisible();
+  await expect(form(page)).toHaveCount(0);
+});
+
 test('deleting a contact keeps their deals, with no main contact', async ({ page }) => {
   await page.goto('/contacts');
   await page.getByRole('button', { name: 'Delete Priya Raman' }).click();

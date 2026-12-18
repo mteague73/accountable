@@ -1,6 +1,6 @@
 import type { Page } from '@playwright/test';
 import { expect, test } from './fixtures';
-import { column, day, message, press, question, tableCount, typeDate } from './steps';
+import { column, day, fill, form, message, press, question, tableCount, typeDate } from './steps';
 
 test('the status filter shows how many of each there are, and only those', async ({ page }) => {
   await page.goto('/contacts');
@@ -68,6 +68,48 @@ test("changing a deal's stage on its page shows in its timeline, and on the orga
 
   await link(page, 'Wexcombe Insurance').click();
   await expect(page.getByRole('listitem').filter({ hasText: 'Moved from Proposal to Lost' })).toBeVisible();
+});
+
+test("an older message's Edit button opens the deal as it is now", async ({ page }) => {
+  await page.goto('/deals');
+  await link(page, 'Route planning').click();
+  const stage = page.getByRole('radiogroup', { name: 'Stage' });
+  await stage.getByRole('radio', { name: 'Won' }).click();
+  await expect(message(page, 'Moved to Won')).toBeVisible();
+  await stage.getByRole('radio', { name: 'Proposal' }).click();
+  await expect(page.getByRole('listitem').filter({ hasText: 'Moved from Won to Proposal' })).toBeVisible();
+
+  await message(page, 'Moved to Won').getByRole('button', { name: 'Edit' }).click();
+  await expect(form(page).getByRole('button', { name: 'Stage' })).toContainText('Proposal');
+  await expect(form(page).getByRole('textbox', { name: 'Probability' })).toHaveValue('50%');
+});
+
+test("a message's Edit button asks before it replaces a half-typed form", async ({ page }) => {
+  await page.goto('/deals');
+  await link(page, 'Support plan renewal').click();
+  const halfType = async (stage: string) => {
+    await page.getByRole('radiogroup', { name: 'Stage' }).getByRole('radio', { name: stage }).click();
+    await expect(message(page, `Moved to ${stage}`)).toBeVisible();
+    await page.getByRole('button', { name: 'Log activity' }).first().click();
+    await fill(page, 'Description', 'Talked through the renewal');
+    await message(page, `Moved to ${stage}`).getByRole('button', { name: 'Edit' }).click();
+    await expect(question(page)).toContainText('Discard your changes?');
+  };
+
+  await halfType('Won');
+  await question(page).getByRole('button', { name: 'Keep editing' }).click();
+  await expect(question(page)).toHaveCount(0);
+  await expect(form(page).getByRole('textbox', { name: 'Description' })).toHaveValue('Talked through the renewal');
+  // The keyboard is still in the form.
+  await expect(form(page).locator(':focus')).toHaveCount(1);
+  await press(page, 'Cancel');
+  await question(page).getByRole('button', { name: 'Discard changes' }).click();
+  await expect(form(page)).toHaveCount(0);
+
+  await halfType('Lost');
+  await question(page).getByRole('button', { name: 'Discard changes' }).click();
+  await expect(form(page).getByRole('heading', { name: 'Edit Support plan renewal' })).toBeVisible();
+  await expect(form(page).getByRole('button', { name: 'Stage' })).toContainText('Lost');
 });
 
 test('a record that no longer exists says so', async ({ page, expectProblems }) => {

@@ -14,6 +14,8 @@ export default defineConfig({
     host: 'localhost',
     port: webPort,
     strictPort: true,
+    // There's no sign-in, and by default Vite lets a page on any other port of this computer use the API.
+    cors: false,
     proxy: { '/api': `http://127.0.0.1:${apiPort}` },
   },
 });

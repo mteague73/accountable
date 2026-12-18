@@ -36,7 +36,7 @@ export const checkProbability = (probability: number | null): Problem =>
     ? undefined
     : 'Enter a whole number from 0 to 100.';
 
-/** Someone part-way through typing a year has a date such as 0020-12-14. */
+/** Someone part-way through typing a year has a date such as 0020-12-14, and PART_OF_A_DATE is blank. */
 const isWholeDate = (date: string | null): date is string => date !== null && date >= '1900';
 
 export function checkCloseDate(date: string | null, stage: Stage, today: string): Problem {
