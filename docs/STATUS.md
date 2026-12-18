@@ -2,12 +2,12 @@
 
 ## Done
 
-- **Plan (MVP):** `docs/intent.md` agreed after an interview. It now settles what happens to linked records on delete, which links are required, the stage probabilities, the Won and Lost columns on the pipeline, activities linked to a contact and a deal at once, first-time setup and offline use, browsers, data size, a safe reset, US date and money formats, the amount of sample data, keyboard use and contrast, and speed.
+- **Plan (MVP):** `docs/changes/mvp/intent.md` agreed after an interview. It now settles what happens to linked records on delete, which links are required, the stage probabilities, the Won and Lost columns on the pipeline, activities linked to a contact and a deal at once, first-time setup and offline use, browsers, data size, a safe reset, US date and money formats, the amount of sample data, keyboard use and contrast, and speed.
 - **Tooling:** Playwright MCP server added at project scope in `.mcp.json`, for browser checks.
-- **Design, the spec:** `docs/spec.md` has the requirements and design for the MVP. Its three concerns are settled: moving a deal to Won or Lost sets its close date to today (`docs/intent.md` updated to match), darker Cerulean and Raspberry behind small text, and stage colors in the brand's order.
+- **Design, the spec:** `docs/spec.md` has the requirements and design for the MVP. Its three concerns are settled: moving a deal to Won or Lost sets its close date to today (`docs/changes/mvp/intent.md` updated to match), darker Cerulean and Raspberry behind small text, and stage colors in the brand's order.
 - **Design, the mockups:** three mockups of the dashboard and pipeline in `docs/mockups/`, as HTML with screenshots beside them: `1-day-planner`, `2-stage-colors` and `3-one-screen`. They share fonts, colors and sample data in `docs/mockups/shared/`.
 - **Design, the choice:** mockup 3's dashboard and menu with mockup 2's pipeline, combined in `docs/mockups/chosen.html`. The details are under "Chosen mockup" in `docs/spec.md`.
-- **Build, the plan:** `docs/plan.md` has the files, eight phases of work, the risks and the tests. It starts with a trial of drag and drop, the riskiest part. `docs/spec.md` changed to match on one point: in windows narrower than 1280 pixels the whole pipeline page scrolls sideways, not the board.
+- **Build, the plan:** `docs/changes/mvp/plan.md` has the files, eight phases of work, the risks and the tests. It starts with a trial of drag and drop, the riskiest part. `docs/spec.md` changed to match on one point: in windows narrower than 1280 pixels the whole pipeline page scrolls sideways, not the board.
 - **Build, phase 1:** `npm run dev`, `npm test` and `npm run seed` work, with the menu, fonts and colors in place. **The drag and drop trial passed** on Dec 16, 2026 in Chrome at 1280 and 1440 pixels wide, with `@hello-pangea/dnd` and TanStack Virtual: 30 places down a column of 1,000 cards by keyboard, into the next column, an empty one and back, Esc, and by mouse with the column scrolling. The slowest key press took 81 milliseconds and the console stayed empty. No change of library is needed.
 - **Build, phase 2:** the tables, rules, figures, sample data and reset command. The sample data is checked for every day of 2027 and 2028.
 - **Build, phase 3:** every request in the spec's API table, with a test for every rule.
@@ -27,12 +27,13 @@
 - **Bugs from the second review fixed:** on Dec 18, 2026, the branch was reviewed again with the fixes above in place. Each of these also has a test that failed before its fix:
   - A decimal point typed in a deal's value or probability is no longer dropped. `18500.00` was saved as $1,850,000, and `7.5` as 75%. Whole amounts are now read correctly, and the form refuses parts of a dollar or of a percent.
   - The Edit button in a "Moved to Won" or "Moved to Lost" message asks before it replaces a form that has changes. It used to throw away what was typed.
-  - Pages on other `localhost` ports can't use the API any more. Vite allowed it by default, and `docs/plan.md` says no other site is given permission.
+  - Pages on other `localhost` ports can't use the API any more. Vite allowed it by default, and `docs/changes/mvp/plan.md` says no other site is given permission.
 - **Bugs from the third review fixed:** on Dec 18, 2026, the branch was reviewed once more with the fixes above in place. Each bug in the app has a test that failed before its fix:
   - A date with only part of it filled in is refused, and closing the form asks first. A follow-up of `12/20` with no year used to be saved as no follow-up, and a close date with its day cleared was saved as another day.
   - Going Back closes an open dialog even when it only leads to another search of the same table. "Discard changes" used to leave the form open there.
   - An Undo on a follow-up that can't be saved says so, even after leaving the dashboard.
   - `.mcp.json` names an exact version of the Playwright MCP server, 0.0.88, and no longer takes whichever is newest.
+- **Docs ready for future changes:** on Dec 18, 2026, `docs/spec.md` was rewritten to describe the whole product as it stands, checked against the code, and it's now the authority instead of the intent. Each change has a folder, `docs/changes/<branch name>/`, with its `intent.md` and `plan.md`, and the MVP's are in `docs/changes/mvp/`. `AGENTS.md` and `docs/review.md` match. No code changed.
 
 ### Checked by hand on Dec 16, 2026
 
