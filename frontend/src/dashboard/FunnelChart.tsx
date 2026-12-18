@@ -66,6 +66,9 @@ export const FunnelChart = ({ funnel }: { funnel: FunnelStep[] }) => (
       <XAxis
         dataKey="stage"
         height={24}
+        // The gap between steps is 8 pixels, and the first and last steps reach the panel's edges.
+        padding={{ left: -4, right: -4 }}
+        tickMargin={4}
         tickFormatter={(stage: Stage) => STAGE_NAMES[stage]}
         tickLine={false}
         axisLine={false}

@@ -1,4 +1,4 @@
-import { Bar, BarChart, Tooltip, XAxis, YAxis, type BarShapeProps } from 'recharts';
+import { Bar, BarChart, Tooltip, usePlotArea, XAxis, YAxis, type BarShapeProps } from 'recharts';
 import type { Stage, Totals } from '../api/types';
 import { counted, money } from '../lib/format';
 import { STAGE_NAMES } from '../lib/stages';
@@ -15,6 +15,33 @@ const Tip = tipFor<Row>(({ stage, count, value, expected }) => ({
 }));
 
 const VALUES_WIDTH = 82;
+const BAR_HEIGHT = 24;
+
+/**
+ * The stage names. Recharts gives each row an equal share of the height, which leaves half a gap above
+ * the first row and below the last. Padding the axis by half a gap makes every gap the same, as in the
+ * mockup.
+ */
+function StageNames({ rows }: { rows: number }) {
+  const height = usePlotArea()?.height ?? 0;
+  const halfGap = Math.max(0, (height - rows * BAR_HEIGHT) / (rows + 1) / 2);
+  return (
+    <YAxis
+      type="category"
+      dataKey="stage"
+      width={98}
+      padding={{ top: halfGap, bottom: halfGap }}
+      tickLine={false}
+      axisLine={false}
+      interval={0}
+      tick={({ y, payload }) => (
+        <text x={0} y={y} dy="0.35em" fill="var(--color-ink)" fontSize={14}>
+          {STAGE_NAMES[payload.value as Stage]}
+        </text>
+      )}
+    />
+  );
+}
 
 /** The stage's total value as a pale bar, with its expected revenue as the solid part. */
 function ValueBar({ x, y, width, height, payload, background, isActive }: BarShapeProps) {
@@ -50,21 +77,9 @@ export const StageChart = ({ stages }: { stages: Row[] }) => (
       ref={named('Open pipeline by stage')}
     >
       <XAxis type="number" hide domain={[0, 'dataMax']} />
-      <YAxis
-        type="category"
-        dataKey="stage"
-        width={98}
-        tickLine={false}
-        axisLine={false}
-        interval={0}
-        tick={({ y, payload }) => (
-          <text x={0} y={y} dy="0.35em" fill="var(--color-ink)" fontSize={14}>
-            {STAGE_NAMES[payload.value as Stage]}
-          </text>
-        )}
-      />
+      <StageNames rows={stages.length} />
       <Tooltip content={Tip} cursor={{ fill: 'var(--color-page)', stroke: 'none' }} isAnimationActive={false} />
-      <Bar dataKey="value" barSize={24} shape={ValueBar} activeBar={ValueBar} isAnimationActive={false} />
+      <Bar dataKey="value" barSize={BAR_HEIGHT} shape={ValueBar} activeBar={ValueBar} isAnimationActive={false} />
     </BarChart>
   </ChartArea>
 );

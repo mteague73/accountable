@@ -45,7 +45,7 @@ export function Card({ deal, today, provided, snapshot, index, style, ref }: Pro
         <span className="num text-amount font-semibold tracking-[-0.03em]">{money(deal.value)}</span>
         <span className="num text-small">{percent(deal.probability)}</span>
       </span>
-      <span className="mt-0.5 flex min-h-5 items-center justify-between gap-1">
+      <span className="mt-0.5 flex items-center justify-between gap-1">
         <span className={`num text-small ${isLate(deal, today) ? 'text-alert' : ''}`}>{formatDate(deal.close_date)}</span>
         {isLate(deal, today) && <AlertTag>Late</AlertTag>}
       </span>

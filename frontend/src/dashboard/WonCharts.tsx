@@ -26,6 +26,8 @@ const MONTHS = {
   tickLine: false,
   axisLine: false,
   height: 28,
+  // Puts the months' baseline 6 pixels above the bottom of the chart.
+  tickMargin: 7,
   tick: { ...FIGURES, fill: MIST },
 } as const;
 
@@ -53,9 +55,11 @@ export function RevenueChart({ months }: { months: Month[] }) {
         ref={named('Revenue won each month')}
       >
         <CartesianGrid vertical={false} stroke={GRID} />
-        <XAxis {...MONTHS} padding={{ left: 14, right: 14 }} />
+        {/* Each month gets an equal band, with its dot in the middle, at any width. */}
+        <XAxis {...MONTHS} scale="band" />
         <YAxis
-          width={54}
+          width={52}
+          tickMargin={4}
           tickCount={5}
           tickFormatter={shortMoney}
           tickLine={false}
@@ -89,11 +93,14 @@ export function RevenueChart({ months }: { months: Month[] }) {
               if (!month || !includes(index)) return null;
               // The latest month's goes under its dot if the best month's is just above and beside it.
               const isUnder = index === latest && best !== latest && latest - best <= 3;
+              // Above a dot it ends just before it, and under one it ends just inside it.
+              const isStart = index < 2;
+              const beside = isUnder ? 4 : 6;
               return (
                 <text
-                  x={Number(x) + (index === latest ? 6 : 0)}
-                  y={Number(y) + (isUnder ? 26 : -12)}
-                  textAnchor={index < 2 ? 'start' : 'end'}
+                  x={Number(x) + (isStart ? beside : -beside)}
+                  y={Number(y) + (isUnder ? 26 : -8)}
+                  textAnchor={isStart ? 'start' : 'end'}
                   fill={WHITE}
                   stroke="var(--color-won)"
                   strokeWidth={5}

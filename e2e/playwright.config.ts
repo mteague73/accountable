@@ -6,7 +6,8 @@ export default defineConfig({
   // One at a time. Each worker already has its own ports and database, so this can go up later.
   workers: 1,
   fullyParallel: false,
-  forbidOnly: !!process.env.CI,
+  // A test left marked `.only` would quietly skip all the others, so `npm test` fails instead.
+  forbidOnly: true,
   timeout: 60_000,
   expect: { timeout: 5_000 },
   reporter: [['list'], ['html', { open: 'never', outputFolder: '../playwright-report' }]],

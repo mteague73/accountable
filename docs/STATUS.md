@@ -17,6 +17,9 @@
 - **Build, phase 7:** the dashboard, matching the mockup. Its figures agree with the pipeline's, and it fits a 1440 by 900 window.
 - **Build, phase 8:** the checks across the whole app. `npm test` passes, with 244 backend, 147 frontend and script, and 67 end-to-end tests. Every screen and dialog passes an automatic check for WCAG AA. With the sample data, screens open in under 0.4 seconds. With 3,000 of each record, searching and sorting take about 0.1 seconds and a dropped card about 0.3.
 
+- **`npm test` checked:** on Dec 18, 2026 it ran the type checks, pytest, Vitest and Playwright, and all passed. With one failing test added to each of the three, it reported all three as failed and exited with an error. A test left marked `.only` now fails the run as well, so no test is quietly left out. `AGENTS.md` says to run it before calling work done.
+- **Matched to the mockup again:** on Dec 18, 2026, the app and `docs/mockups/chosen.html` were measured side by side with Playwright, in the same Chrome at 1440 by 900. These now line up to within a pixel: the follow-up and recent activity rows, the even spacing of the rows in "Open pipeline by stage", the month and dollar labels and the two amounts on the Revenue won chart, the month labels on Deals won, the funnel's steps and labels, and the height of the pipeline cards. Where links wrap onto a second line in Follow-ups or Recent activity, they're 24 pixels apart, which is more than the mockup shows, because WCAG 2.2 asks for that and the spec wins. The screenshots are in `.playwright-mcp/compare/`, which git ignores.
+
 ### Checked by hand on Dec 16, 2026
 
 - **Fresh start:** a new copy of the project, in a folder with a space in its name, was ready in 15 seconds. Ctrl+C stopped it and left nothing running. Starting it twice says that the ports are in use. The copy was made from the files on this computer, because the work wasn't committed yet.

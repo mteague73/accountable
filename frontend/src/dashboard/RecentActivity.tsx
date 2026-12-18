@@ -12,12 +12,16 @@ export const RecentActivity = ({ entries }: { entries: TimelineEntry[] }) => (
       )}
       <ul>
         {entries.map((entry) => (
-          <li key={`${entry.kind} ${entry.id}`} className="pt-1.5 pb-[3px] text-list leading-[1.35]">
+          <li key={`${entry.kind} ${entry.id}`} className="py-1.5 text-list leading-[1.35]">
             <p className="wrap-anywhere">{entry.kind === 'activity' ? entry.description : movedText(entry)}</p>
-            <div className="flex flex-wrap gap-x-2.5 text-small leading-6 text-muted">
-              <span>{entry.kind === 'activity' ? ACTIVITY_TYPE_NAMES[entry.type] : 'Stage change'}</span>
-              {entry.kind === 'activity' && entry.contact && <RecordLink to="contacts" record={entry.contact} />}
-              {entry.deal && <RecordLink to="deals" record={entry.deal} />}
+            <div className="flex flex-wrap gap-x-2.5 text-small text-muted">
+              {/* Links that wrap are 24 pixels apart, so each is easy to hit (WCAG 2.2 target size). The
+                  date isn't a link, so it can sit closer, just under them. */}
+              <span className="flex flex-wrap gap-x-2.5 gap-y-[6.5px]">
+                <span>{entry.kind === 'activity' ? ACTIVITY_TYPE_NAMES[entry.type] : 'Stage change'}</span>
+                {entry.kind === 'activity' && entry.contact && <RecordLink to="contacts" record={entry.contact} />}
+                {entry.deal && <RecordLink to="deals" record={entry.deal} />}
+              </span>
               <time dateTime={entry.happened_at} className="num">
                 {formatDateTime(entry.happened_at)}
               </time>

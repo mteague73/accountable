@@ -32,15 +32,16 @@ export function FollowUps({ followUps: { overdue, upcoming } }: Props) {
   const items = (activities: Activity[], isOverdue: boolean) => (
     <ul>
       {activities.map((activity) => (
-        <li key={activity.id} className="pt-[5px] pb-[3px]">
+        <li key={activity.id} className="py-[5px]">
           <div className="flex items-start justify-between gap-2.5">
             <p className="text-list leading-[1.35] font-medium wrap-anywhere">{activity.description}</p>
             <Button size="small" aria-label={`Done: ${activity.description}`} onPress={() => mark(activity, true)}>
               Done
             </Button>
           </div>
-          <div className="flex items-start justify-between gap-2.5 text-small leading-6">
-            <span className="flex flex-wrap gap-x-2.5 wrap-anywhere">
+          <div className="flex items-start justify-between gap-2.5 text-small leading-5">
+            {/* Links that wrap are 24 pixels apart, so each is easy to hit (WCAG 2.2 target size). */}
+            <span className="flex flex-wrap gap-x-2.5 gap-y-1 wrap-anywhere">
               {activity.contact && <RecordLink to="contacts" record={activity.contact} />}
               {activity.deal && <RecordLink to="deals" record={activity.deal} />}
             </span>
