@@ -1,0 +1,49 @@
+# What git runs at each commit. It leaves out the tests, so that it stays quick: `npm run check` has those.
+# `npm ci` and `npm install` set it up, through lefthook's own install script.
+
+min_version: 2.3.3
+# Without this, a commit goes through unchecked when lefthook is missing.
+assert_lefthook_installed: true
+# So that `**` also matches files at the top of a folder, as it does everywhere else.
+glob_matcher: doublestar
+
+pre-commit:
+  piped: true
+  jobs:
+    - name: Frontend formatting
+      glob: ['{frontend,e2e,scripts}/**/*', 'eslint.config.js', 'vitest.config.ts']
+      run: node node_modules/prettier/bin/prettier.cjs --write --ignore-unknown {staged_files}
+      stage_fixed: true
+
+    - name: Backend formatting
+      glob: 'backend/**/*.py'
+      run: uv run --no-sync ruff check --select I --fix {staged_files} && uv run --no-sync ruff format {staged_files}
+      stage_fixed: true
+
+    - name: Checks
+      group:
+        parallel: true
+        jobs:
+          - name: Frontend lint
+            glob: ['{frontend,e2e,scripts}/**/*.{js,mjs,ts,tsx}', 'eslint.config.js', 'vitest.config.ts']
+            run: node node_modules/eslint/bin/eslint.js {staged_files}
+
+          - name: Backend lint
+            glob: 'backend/**/*.py'
+            run: uv run --no-sync ruff check {staged_files}
+
+          # The types are checked everywhere, because a change to one file can break another.
+          - name: Frontend types
+            run: node node_modules/typescript7/bin/tsc --noEmit --project frontend
+
+          - name: Types in the end-to-end tests
+            run: node node_modules/typescript7/bin/tsc --noEmit --project e2e
+
+          - name: Backend types
+            run: uv run --no-sync ty check
+
+          - name: Secrets
+            run: gitleaks git --staged --no-banner --redact --verbose
+            fail_text: >-
+              Take any secret shown above out of the file. If gitleaks isn't installed, follow the steps at
+              https://github.com/gitleaks/gitleaks#installing

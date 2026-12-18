@@ -34,4 +34,12 @@ The checks in `npm run check` are listed in `scripts/checks.mjs`:
 3. `tsc` for the frontend and ty for the backend
 4. gitleaks, once on git's history with its own rules, and once on the files in this folder with `.gitleaks-folder.toml`, which allows the git-ignored `.env` and `.venv/`
 
+Three hooks find problems sooner:
+
+1. lefthook runs `lefthook.yml` at each commit: Prettier and ruff's formatter on the staged files, then ESLint, ruff, `tsc`, ty and gitleaks, without the tests. Installing the npm packages sets it up, which `allowScripts` in `package.json` permits. That entry names lefthook's version, so change both together
+2. `scripts/check-turn.mjs` runs `npm run check:quick` when Claude Code finishes a turn
+3. `scripts/protect-env.mjs` stops Claude Code editing `.env`
+
+`.claude/settings.json` says when the last two run, and `scripts/agent-hooks.mjs` has what they decide.
+
 There are two versions of TypeScript in `package.json`. `typescript7` is the compiler that checks the types. `typescript` is version 6, which only ESLint uses, because `typescript-eslint` doesn't work with version 7 yet. The `overrides` entry is there because `eslint-plugin-jsx-a11y` works with ESLint 10 but doesn't say so yet. Remove each one once it's no longer needed.

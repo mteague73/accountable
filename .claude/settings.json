@@ -10,6 +10,32 @@
       "Bash(git push *)"
     ]
   },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write|Bash|PowerShell|Monitor",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": ["${CLAUDE_PROJECT_DIR}/scripts/protect-env.mjs"]
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": ["${CLAUDE_PROJECT_DIR}/scripts/check-turn.mjs"],
+            "statusMessage": "Running npm run check:quick"
+          }
+        ]
+      }
+    ]
+  },
   "enabledPlugins": {
     "frontend-design@anthropic-plugin-directory": true
   }

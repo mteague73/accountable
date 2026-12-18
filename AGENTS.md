@@ -29,3 +29,9 @@ Run `npm run check` before you call a piece of work done, and fix failures until
 - It starts the app itself, with its own ports and database, so nothing else needs to be running and your data isn't touched.
 - It carries on after a failure, ends with a summary of what passed, and exits with an error if any test fails.
 - A test left marked `.only` fails the run, so every test always runs.
+
+## Hooks
+
+- **At each commit,** lefthook formats the staged files, then runs lint, types and gitleaks, as `lefthook.yml` says. It doesn't run the tests. If it refuses a commit, fix the cause, and never use `--no-verify` to get past it.
+- **When Claude Code finishes a turn,** `npm run check:quick` runs. If it fails, the failures are sent back to you to fix, once each turn.
+- **Before Claude Code edits a file or runs a shell command,** any edit to `.env` is refused, and so is any command that names it. Ask the user to change `.env` themselves.

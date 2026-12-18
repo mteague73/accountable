@@ -39,6 +39,10 @@
   - **Coverage:** 97% of the backend, and 94% of the frontend and scripts, up from 49%. `npm test` now fails under 80%. The scripts on their own are at 65%, because starting the app and installing packages are only covered by the end-to-end tests.
   - **What the checks found** is fixed, with no rule turned off or loosened. Dialogs now choose where the keyboard starts themselves, in `frontend/src/ui/Dialog.tsx`. The dashboard's Follow-ups and Recent activity lists are no longer Tab stops of their own, because everything in them is, and that scrolls them.
   - **A bug found on the way:** Deals won left out the 0 over a month with no wins. It has a test that failed before its fix, and was checked in Chrome.
+- **Hooks added:** on Dec 18, 2026. `AGENTS.md` says what each one does, and `docs/TECH_STACK.md` where it is.
+  - **At each commit,** tried in a fresh copy of the project, from Git Bash and PowerShell. Badly formatted files were committed formatted, and a file's unstaged lines were left alone. Commits with a lint error, a type error or a fake key were refused, and so were commits without gitleaks or the npm packages installed. It takes up to 3 seconds.
+  - **When Claude Code finishes a turn,** tried with Claude Code in that copy, with a type error in it. It was sent back once, then could stop with the error still there. When it was allowed to, it fixed the error. The hook takes about 45 seconds, even after a turn that changed nothing.
+  - **Edits to `.env`,** tried in Claude Code with its edit, write, Bash and PowerShell tools. All were refused. A script that writes to `.env` without its name in the command isn't caught.
 
 ### Checked by hand on Dec 16, 2026
 
