@@ -43,7 +43,7 @@ export async function checkPorts({ api, web }) {
 }
 
 /** Waits until an address answers properly, or the time runs out. */
-async function waitFor(url, stillRunning) {
+export async function waitFor(url, stillRunning) {
   const deadline = Date.now() + START_LIMIT_MS;
   while (stillRunning() && Date.now() < deadline) {
     try {
@@ -57,7 +57,7 @@ async function waitFor(url, stillRunning) {
 }
 
 /** Asks for a page and everything it loads, so Vite has prepared its files before anyone opens it. */
-async function warmUp(origin) {
+export async function warmUp(origin) {
   const seen = new Set();
   const visit = async (url) => {
     if (seen.has(url)) return;
@@ -101,12 +101,14 @@ async function main() {
     ],
     { killOthersOn: ['failure', 'success'], prefix: 'name' },
   );
-  const finished = result.then(
-    () => {},
-    () => {},
-  ).then(() => {
-    running = false;
-  });
+  const finished = result
+    .then(
+      () => {},
+      () => {},
+    )
+    .then(() => {
+      running = false;
+    });
 
   const address = `http://localhost:${web}`;
   const isRunning = () => running;

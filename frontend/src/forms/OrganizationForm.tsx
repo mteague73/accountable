@@ -42,7 +42,7 @@ export function OrganizationForm({ organization, close }: Props) {
       onClose={close}
       {...dialog}
     >
-      <TextField label="Name" isRequired autoFocus {...field('name')} />
+      <TextField label="Name" isRequired {...field('name')} />
       <div className="grid grid-cols-2 gap-4">
         <TextField label="Website" {...field('website')} />
         <SuggestField label="Industry" suggestions={industries} {...field('industry')} />

@@ -8,7 +8,7 @@ import {
 import type { Activity, Linked } from '../api/types';
 import { counted } from '../lib/format';
 import { Button } from '../ui/Button';
-import { DialogButtons, DialogFrame, SaveProblem } from '../ui/Dialog';
+import { DialogButtons, DialogFrame, SaveProblem, useStartingButton } from '../ui/Dialog';
 import { RecordLink } from '../ui/links';
 import { tell } from '../ui/messages';
 
@@ -41,12 +41,14 @@ function ConfirmDelete({ kind, id, title, buttonLabel, effects, problem, doneTex
   return (
     <DialogFrame title={title} role="alertdialog" width="w-[500px]" onClose={close}>
       <div className="grid min-h-[3lh] content-start gap-1.5">
-        {effects?.map((effect) => <p key={effect}>{effect}</p>)}
+        {effects?.map((effect) => (
+          <p key={effect}>{effect}</p>
+        ))}
         {effects && <p>This can't be undone.</p>}
       </div>
       {error != null && <SaveProblem error={error} />}
       <DialogButtons>
-        <Button slot="close" autoFocus>
+        <Button slot="close" ref={useStartingButton()}>
           Cancel
         </Button>
         <Button look="danger" onPress={confirm} isDisabled={!effects} isPending={remove.isPending}>
@@ -122,9 +124,9 @@ export function DeleteContact({ record, close, onDeleted }: Props) {
         sentences(
           data.deals > 0 && `${counted(data.deals, 'deal')} will stay, with no main contact.`,
           data.activities_deleted > 0 && `${activities(data.activities_deleted)} linked only to them will be deleted.`,
-          data.activities_kept > 0 && `${activities(data.activities_kept)} also linked to a deal will stay on the deal.`,
-          data.deals + data.activities_deleted + data.activities_kept === 0 &&
-            'They have no deals and no activities.',
+          data.activities_kept > 0 &&
+            `${activities(data.activities_kept)} also linked to a deal will stay on the deal.`,
+          data.deals + data.activities_deleted + data.activities_kept === 0 && 'They have no deals and no activities.',
         )
       }
       doneText={`Deleted ${record.name}`}
@@ -176,4 +178,3 @@ export function DeleteActivity({ activity, close }: { activity: Activity; close:
     />
   );
 }
-

@@ -9,6 +9,13 @@ const allowOnly = false;
 
 export default defineConfig({
   test: {
+    coverage: {
+      // Every file, so that one with no tests counts too. Only the tests and their helpers are left out.
+      include: ['frontend/src/**/*.{ts,tsx}', 'scripts/*.mjs'],
+      exclude: ['**/*.test.*', 'frontend/src/testing/**'],
+      reporter: [['text', { skipFull: true }], 'html'],
+      thresholds: { statements: 80, branches: 80, functions: 80, lines: 80 },
+    },
     projects: [
       {
         extends: './frontend/vite.config.ts',

@@ -26,8 +26,9 @@ export function useMoves(loaded: Deal[], today: string) {
       const saved = await request<Deal>('POST', `/deals/${id}/move`, place);
       // A list that was asked for before the move was saved would put the card back for a moment.
       await client.cancelQueries({ queryKey: DEALS_KEY });
-      client.setQueryData<Deal[]>(DEALS_KEY, (deals) =>
-        deals && applyMove(deals, move, today).map((deal) => (deal.id === id ? saved : deal)),
+      client.setQueryData<Deal[]>(
+        DEALS_KEY,
+        (deals) => deals && applyMove(deals, move, today).map((deal) => (deal.id === id ? saved : deal)),
       );
       if (saved.stage !== before.stage && !isOpen(saved.stage)) tellMoved(before, saved);
     } catch (error) {

@@ -9,7 +9,12 @@ const SAMPLE_LIMIT_MS = 1000;
 const MANY_LIMIT_MS = 500;
 
 /** Does something, and measures how long until the page shows the result, checked on every frame. */
-async function timed(page: Page, act: () => Promise<unknown>, shows: (...args: string[]) => boolean, ...args: string[]) {
+async function timed(
+  page: Page,
+  act: () => Promise<unknown>,
+  shows: (...args: string[]) => boolean,
+  ...args: string[]
+) {
   const started = Date.now();
   await act();
   const source = `(${shows.toString()})(...${JSON.stringify(args)}) && Date.now()`;
@@ -23,7 +28,11 @@ const mainLacks = (text: string) => !document.querySelector('main')?.innerText.i
 /** Checks every time at once, so that a slow one doesn't hide the others. */
 function expectWithin(limit: number, times: Record<string, number>) {
   test.info().annotations.push({ type: 'times', description: JSON.stringify(times) });
-  console.log(Object.entries(times).map(([what, time]) => `      ${String(time).padStart(5)} ms  ${what}`).join('\n'));
+  console.log(
+    Object.entries(times)
+      .map(([what, time]) => `      ${String(time).padStart(5)} ms  ${what}`)
+      .join('\n'),
+  );
   expect(Object.entries(times).filter(([, time]) => time >= limit)).toEqual([]);
 }
 
@@ -43,7 +52,12 @@ test('with the sample data, every screen opens in under a second', async ({ page
     ['A contact', '/contacts/1', 'Timeline'],
     ['A deal', '/deals/15', 'Timeline'],
   ] as const) {
-    times[`${name}, by its address`] = await timed(page, () => page.goto(address, { waitUntil: 'commit' }), mainShows, text);
+    times[`${name}, by its address`] = await timed(
+      page,
+      () => page.goto(address, { waitUntil: 'commit' }),
+      mainShows,
+      text,
+    );
   }
   for (const [name, , text] of SCREENS) {
     const link = page.getByRole('navigation', { name: 'Sections' }).getByRole('link', { name });

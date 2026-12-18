@@ -2,7 +2,10 @@ import { afterEach, expect, it, vi } from 'vitest';
 import { ApiError, CANT_REACH, request } from './client';
 
 const answer = (status: number, body: BodyInit | null, type = 'application/json') =>
-  vi.stubGlobal('fetch', vi.fn(async () => new Response(body, { status, headers: { 'Content-Type': type } })));
+  vi.stubGlobal(
+    'fetch',
+    vi.fn(async () => new Response(body, { status, headers: { 'Content-Type': type } })),
+  );
 
 async function failure(): Promise<ApiError> {
   const error = await request('PATCH', '/deals/1', { name: 'A' }).catch((caught: unknown) => caught);
@@ -36,7 +39,11 @@ it('knows when a record has gone', async () => {
 it('passes on the deals that stop a delete', async () => {
   answer(409, '{"message": "Acme still has deals.", "deals": [{"id": 3, "name": "Phones"}]}');
   const error = await failure();
-  expect([error.message, error.deals, error.isGone]).toEqual(['Acme still has deals.', [{ id: 3, name: 'Phones' }], false]);
+  expect([error.message, error.deals, error.isGone]).toEqual([
+    'Acme still has deals.',
+    [{ id: 3, name: 'Phones' }],
+    false,
+  ]);
 });
 
 it('passes on what is wrong with each field', async () => {
@@ -47,7 +54,10 @@ it('passes on what is wrong with each field', async () => {
 });
 
 it('says so when nothing answers', async () => {
-  vi.stubGlobal('fetch', vi.fn(async () => Promise.reject(new TypeError('Failed to fetch'))));
+  vi.stubGlobal(
+    'fetch',
+    vi.fn(async () => Promise.reject(new TypeError('Failed to fetch'))),
+  );
   expect((await failure()).message).toBe(CANT_REACH);
 });
 

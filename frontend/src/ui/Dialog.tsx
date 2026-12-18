@@ -7,7 +7,6 @@ import {
   useState,
   type FormEvent,
   type ReactNode,
-  type RefObject,
 } from 'react';
 import { Dialog as AriaDialog, Form, Heading, Modal, ModalOverlay } from 'react-aria-components';
 import { useBlocker, useLocation, useNavigationType } from 'react-router';
@@ -24,8 +23,8 @@ export const useDialog = () => useContext(DialogContext);
 /** Asks whether to discard what was typed, then carries on if the answer is yes. */
 type Ask = (carryOn: () => void) => void;
 
-/** Set by the open form while it has changes, so another dialog can't take its place without asking. */
-const AskFirstContext = createContext<RefObject<Ask | null>>({ current: null });
+/** Used by the open form while it has changes, so another dialog can't take its place without asking. */
+const SetAskFirstContext = createContext<(ask: Ask | null) => void>(() => {});
 
 /** Holds the open dialog. It closes if the page changes, such as when someone follows a link in it or goes Back. */
 export function DialogHost({ children }: { children: ReactNode }) {
@@ -39,6 +38,9 @@ export function DialogHost({ children }: { children: ReactNode }) {
 
   // Most dialogs open from the page, which can't be used while one is open. A message's button can be.
   const askFirst = useRef<Ask | null>(null);
+  const setAskFirst = useCallback((ask: Ask | null) => {
+    askFirst.current = ask;
+  }, []);
   const openDialog = useCallback((render: Render) => {
     const show = () => setOpen((last) => ({ render, number: (last?.number ?? 0) + 1, ...here.current }));
     if (askFirst.current) askFirst.current(show);
@@ -65,10 +67,10 @@ export function DialogHost({ children }: { children: ReactNode }) {
 
   return (
     <DialogContext value={openDialog}>
-      <AskFirstContext value={askFirst}>
+      <SetAskFirstContext value={setAskFirst}>
         {children}
         {open && !hasLeft && <div key={open.number}>{open.render(close)}</div>}
-      </AskFirstContext>
+      </SetAskFirstContext>
     </DialogContext>
   );
 }
@@ -101,6 +103,13 @@ export function DialogFrame({ title, onClose, role = 'dialog', width = 'w-[600px
   );
 }
 
+/** Where the keyboard starts in a dialog that asks something: on the answer that changes nothing. */
+export function useStartingButton() {
+  const button = useRef<HTMLButtonElement>(null);
+  useEffect(() => button.current?.focus(), []);
+  return button;
+}
+
 export const DialogButtons = ({ children }: { children: ReactNode }) => (
   <div className="mt-1 flex justify-end gap-2.5">{children}</div>
 );
@@ -127,7 +136,26 @@ type FormDialogProps = {
   children: ReactNode;
 };
 
-const FIRST_PROBLEM = ['input', 'textarea', '[role=spinbutton]', 'button'].map((part) => `[data-invalid] ${part}`).join();
+function DiscardDialog({ onKeepEditing, onDiscard }: { onKeepEditing: () => void; onDiscard: () => void }) {
+  return (
+    <DialogFrame title="Discard your changes?" role="alertdialog" width="w-[440px]" onClose={onKeepEditing}>
+      <p>What you typed hasn't been saved.</p>
+      <DialogButtons>
+        <Button look="danger" onPress={onDiscard}>
+          Discard changes
+        </Button>
+        <Button look="main" onPress={onKeepEditing} ref={useStartingButton()}>
+          Keep editing
+        </Button>
+      </DialogButtons>
+    </DialogFrame>
+  );
+}
+
+const FIRST_FIELD = 'input, textarea';
+const FIRST_PROBLEM = ['input', 'textarea', '[role=spinbutton]', 'button']
+  .map((part) => `[data-invalid] ${part}`)
+  .join();
 
 /**
  * A form in a dialog. What was typed is never lost by accident: closing, going back, refreshing and opening
@@ -148,15 +176,15 @@ export function FormDialog({
   const [asking, setAsking] = useState<{ carryOn: () => void } | null>(null);
   const form = useRef<HTMLFormElement>(null);
   const blocker = useBlocker(isChanged);
-  const askFirst = useContext(AskFirstContext);
+  const setAskFirst = useContext(SetAskFirstContext);
+
+  useEffect(() => form.current?.querySelector<HTMLElement>(FIRST_FIELD)?.focus(), []);
 
   useEffect(() => {
     if (!isChanged) return;
-    askFirst.current = (carryOn) => setAsking({ carryOn });
-    return () => {
-      askFirst.current = null;
-    };
-  }, [isChanged, askFirst]);
+    setAskFirst((carryOn) => setAsking({ carryOn }));
+    return () => setAskFirst(null);
+  }, [isChanged, setAskFirst]);
 
   useEffect(() => {
     if (!isChanged) return;
@@ -191,19 +219,7 @@ export function FormDialog({
           </Button>
         </DialogButtons>
       </Form>
-      {(asking || blocker.state === 'blocked') && (
-        <DialogFrame title="Discard your changes?" role="alertdialog" width="w-[440px]" onClose={keepEditing}>
-          <p>What you typed hasn't been saved.</p>
-          <DialogButtons>
-            <Button look="danger" onPress={discard}>
-              Discard changes
-            </Button>
-            <Button look="main" onPress={keepEditing} autoFocus>
-              Keep editing
-            </Button>
-          </DialogButtons>
-        </DialogFrame>
-      )}
+      {(asking || blocker.state === 'blocked') && <DiscardDialog onKeepEditing={keepEditing} onDiscard={discard} />}
     </DialogFrame>
   );
 }

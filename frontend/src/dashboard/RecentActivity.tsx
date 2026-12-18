@@ -6,7 +6,8 @@ import { Panel } from '../ui/Panel';
 
 export const RecentActivity = ({ entries }: { entries: TimelineEntry[] }) => (
   <Panel title="Recent activity" className="flex min-h-0 flex-col">
-    <div tabIndex={0} role="group" aria-label="Recent activity" className="scroller">
+    {/* Each entry has a link, so the keyboard can reach it, which scrolls the list. */}
+    <div tabIndex={-1} role="group" aria-label="Recent activity" className="scroller">
       {entries.length === 0 && (
         <p className="mt-2 text-list text-muted">Notes, calls, emails and stage changes show here as they happen.</p>
       )}

@@ -50,8 +50,20 @@ type Props<Row> = {
 };
 
 const Arrow = ({ isDown }: { isDown: boolean }) => (
-  <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.75" aria-hidden="true">
-    <path d={isDown ? 'M6 2v8M2.5 6.5 6 10l3.5-3.5' : 'M6 10V2M2.5 5.5 6 2l3.5 3.5'} strokeLinecap="round" strokeLinejoin="round" />
+  <svg
+    width="12"
+    height="12"
+    viewBox="0 0 12 12"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="1.75"
+    aria-hidden="true"
+  >
+    <path
+      d={isDown ? 'M6 2v8M2.5 6.5 6 10l3.5-3.5' : 'M6 10V2M2.5 5.5 6 2l3.5 3.5'}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
   </svg>
 );
 
@@ -69,14 +81,12 @@ export function RecordTable<Row extends { id: number; name: string }>({
 }: Props<Row>) {
   const columnDefs = useMemo(
     () =>
-      columns.map(
-        ({ id, text, sortBy = (row: Row) => text(row) || undefined }): ColumnDef<typeof features, Row> => ({
-          id,
-          accessorFn: sortBy,
-          sortFn: (a, b, column) => compare(a.getValue(column), b.getValue(column)),
-          sortUndefined: 'last',
-        }),
-      ),
+      columns.map(({ id, text, sortBy = (row: Row) => text(row) || undefined }): ColumnDef<typeof features, Row> => ({
+        id,
+        accessorFn: sortBy,
+        sortFn: (a, b, column) => compare(a.getValue(column), b.getValue(column)),
+        sortUndefined: 'last',
+      })),
     [columns],
   );
   const pages = Math.max(1, Math.ceil(rows.length / ROWS_PER_PAGE));

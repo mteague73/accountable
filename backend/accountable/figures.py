@@ -47,7 +47,9 @@ def last_months(today: date, count: int = MONTHS_SHOWN) -> list[str]:
 
 def won_by_month(deals: Sequence[Deal], today: date) -> list[dict[str, Any]]:
     """Revenue and deals won in each of the last 12 months. Months with nothing won are zero."""
-    months = {month: {"month": month, "revenue": 0, "count": 0} for month in last_months(today)}
+    months: dict[str, dict[str, Any]] = {
+        month: {"month": month, "revenue": 0, "count": 0} for month in last_months(today)
+    }
     for deal in deals:
         month = months.get(f"{deal['close_date']:%Y-%m}")
         if deal["stage"] == "won" and month:

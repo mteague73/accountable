@@ -30,8 +30,7 @@ export const makeQueryClient = () =>
 /** Where the list of deals is kept. The Deals table and the pipeline share it. */
 export const DEALS_KEY = ['deals'];
 
-const useList = <Row>(kind: string) =>
-  useQuery({ queryKey: [kind], queryFn: () => request<Row[]>('GET', `/${kind}`) });
+const useList = <Row>(kind: string) => useQuery({ queryKey: [kind], queryFn: () => request<Row[]>('GET', `/${kind}`) });
 const usePage = <Page>(kind: string, id: number) =>
   useQuery({ queryKey: [kind, id], queryFn: () => request<Page>('GET', `/${kind}/${id}`) });
 const usePreview = <Preview>(kind: string, id: number) =>
@@ -66,9 +65,7 @@ function useSave<Input, Reply>(save: (input: Input) => Promise<Reply>) {
 /** Adds a record, or changes the one whose id is given. */
 const useSaveRecord = <Fields extends object, Row>(kind: string) =>
   useSave(({ id, fields }: { id?: number; fields: Partial<Fields> }) =>
-    id === undefined
-      ? request<Row>('POST', `/${kind}`, fields)
-      : request<Row>('PATCH', `/${kind}/${id}`, fields),
+    id === undefined ? request<Row>('POST', `/${kind}`, fields) : request<Row>('PATCH', `/${kind}/${id}`, fields),
   );
 
 export const useSaveOrganization = () => useSaveRecord<OrganizationFields, Organization>('organizations');
@@ -89,4 +86,3 @@ export function useDelete(kind: RecordKind) {
     },
   });
 }
-

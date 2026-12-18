@@ -18,7 +18,15 @@ import {
 import { FIELD, FieldLabel, ICON_BUTTON, INPUT, POPOVER, Problem, type FieldProps } from './fields';
 
 const Icon = ({ path }: { path: string }) => (
-  <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
+  <svg
+    width="18"
+    height="18"
+    viewBox="0 0 18 18"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="1.6"
+    aria-hidden="true"
+  >
     <path d={path} strokeLinecap="round" strokeLinejoin="round" />
   </svg>
 );
@@ -48,7 +56,16 @@ type ControlProps = FieldProps<string | null> & {
   write: (date: DateValue) => string;
 };
 
-function DateControl({ label, value, onChange, error, isRequired = false, hasTime = false, read, write }: ControlProps) {
+function DateControl({
+  label,
+  value,
+  onChange,
+  error,
+  isRequired = false,
+  hasTime = false,
+  read,
+  write,
+}: ControlProps) {
   // The last whole date. React Aria clears the parts that were typed when it's given another one, even an
   // equal one, so it's only read again when the form's value changes to a whole date.
   const [last, setLast] = useState(() => ({ value, date: value ? read(value) : null }));

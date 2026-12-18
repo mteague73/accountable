@@ -3,10 +3,11 @@ import { render } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import type { ReactNode } from 'react';
 import { I18nProvider } from 'react-aria-components';
-import { createMemoryRouter, RouterProvider } from 'react-router';
+import { createMemoryRouter, RouterProvider, type RouteObject } from 'react-router';
 import { vi } from 'vitest';
 import { makeQueryClient } from '../api/queries';
-import type { Contact, Deal, Organization } from '../api/types';
+import type { Activity, Contact, Deal, Organization, StageChange } from '../api/types';
+import { routes } from '../routes';
 import { DialogHost, useDialog } from '../ui/Dialog';
 import { Messages } from '../ui/messages';
 
@@ -47,6 +48,29 @@ export const deal = (id: number, name: string, changes: Partial<Deal> = {}): Dea
   ...changes,
 });
 
+export const activity = (id: number, description: string, changes: Partial<Activity> = {}): Activity => ({
+  kind: 'activity',
+  id,
+  type: 'note',
+  description,
+  happened_at: '2026-12-14T18:00:00Z',
+  contact: null,
+  deal: null,
+  follow_up_date: null,
+  follow_up_done: false,
+  ...changes,
+});
+
+export const stageChange = (id: number, changes: Partial<StageChange> = {}): StageChange => ({
+  kind: 'stage_change',
+  id,
+  from_stage: 'new',
+  to_stage: 'qualified',
+  happened_at: '2026-12-14T18:00:00Z',
+  deal: { id: 1, name: 'Field crew phones' },
+  ...changes,
+});
+
 export type Sent = { request: string; body: unknown };
 type Reply = { status?: number; body: unknown };
 
@@ -78,9 +102,8 @@ function Opener({ children }: { children: (close: () => void) => ReactNode }) {
   );
 }
 
-/** Shows something inside the app's providers. */
-export function show(children: ReactNode, address = '/') {
-  const router = createMemoryRouter([{ path: '*', element: children }], { initialEntries: [address] });
+function showRoutes(children: RouteObject[], address: string) {
+  const router = createMemoryRouter(children, { initialEntries: [address] });
   render(
     <I18nProvider locale="en-US">
       <QueryClientProvider client={makeQueryClient()}>
@@ -90,6 +113,12 @@ export function show(children: ReactNode, address = '/') {
   );
   return { user: userEvent.setup(), router };
 }
+
+/** Shows something inside the app's providers. */
+export const show = (children: ReactNode, address = '/') => showRoutes([{ path: '*', element: children }], address);
+
+/** Opens one of the app's own screens, with the menu beside it. */
+export const showScreen = (address: string) => showRoutes(routes, address);
 
 /** Opens a dialog over an otherwise empty page. */
 export async function showDialog(dialog: (close: () => void) => ReactNode) {

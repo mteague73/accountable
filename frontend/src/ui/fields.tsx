@@ -36,7 +36,13 @@ export type FieldProps<Value> = {
   hint?: ReactNode;
 };
 
-export function FieldLabel({ children, isRequired = false }: { children: ReactNode; isRequired?: boolean | undefined }) {
+export function FieldLabel({
+  children,
+  isRequired = false,
+}: {
+  children: ReactNode;
+  isRequired?: boolean | undefined;
+}) {
   return (
     <Label className="text-list font-medium">
       {children}
@@ -56,9 +62,8 @@ export function TextField({
   error,
   isRequired = false,
   type = 'text',
-  autoFocus = false,
   lines,
-}: FieldProps<string> & { type?: 'text' | 'email' | 'tel'; autoFocus?: boolean; lines?: number }) {
+}: FieldProps<string> & { type?: 'text' | 'email' | 'tel'; lines?: number }) {
   return (
     <AriaTextField
       className={FIELD}
@@ -67,8 +72,6 @@ export function TextField({
       isInvalid={error !== undefined}
       isRequired={isRequired}
       type={type}
-      // The first field of a dialog, where the keyboard should start.
-      autoFocus={autoFocus}
       autoComplete="off"
     >
       <FieldLabel isRequired={isRequired}>{label}</FieldLabel>
@@ -121,7 +124,15 @@ export function NumberField({
 }
 
 export const ChevronDown = () => (
-  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.75" aria-hidden="true">
+  <svg
+    width="16"
+    height="16"
+    viewBox="0 0 16 16"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="1.75"
+    aria-hidden="true"
+  >
     <path d="m4 6 4 4 4-4" strokeLinecap="round" strokeLinejoin="round" />
   </svg>
 );

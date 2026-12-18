@@ -4,12 +4,12 @@ from pathlib import Path
 
 import pytest
 from fastapi.testclient import TestClient
-from sqlalchemy import insert
 
 from accountable import tables
 from accountable.app import app
 from accountable.config import ROOT
 from accountable.database import engine_for, write
+from accountable.routes.common import add as add_record
 from accountable.routes.common import current_time
 
 REAL_DATA = (ROOT / "data").resolve()
@@ -50,7 +50,7 @@ class Add:
 
     def _add(self, table, values: dict) -> int:
         with write() as conn:
-            return conn.execute(insert(table).values(created_at=NOW, **values)).inserted_primary_key.id
+            return add_record(conn, table, {"created_at": NOW, **values})
 
     def organization(self, name: str = "Vantor Energy", **values) -> int:
         return self._add(tables.organizations, {"name": name, **values})
@@ -77,10 +77,8 @@ class Add:
 
     def stage_change(self, deal_id: int, from_stage: str, to_stage: str, changed_at: datetime = NOW) -> int:
         with write() as conn:
-            statement = insert(tables.stage_changes).values(
-                deal_id=deal_id, from_stage=from_stage, to_stage=to_stage, changed_at=changed_at
-            )
-            return conn.execute(statement).inserted_primary_key.id
+            change = {"deal_id": deal_id, "from_stage": from_stage, "to_stage": to_stage, "changed_at": changed_at}
+            return add_record(conn, tables.stage_changes, change)
 
 
 @pytest.fixture

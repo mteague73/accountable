@@ -30,32 +30,41 @@ async function expectAccessible(page: Page) {
     .exclude('[data-live-announcer]')
     .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
     .analyze();
-  expect(violations.map(({ id, nodes }) => `${id}: ${nodes.map((node) => node.html.slice(0, 160)).join(' | ')}`)).toEqual([]);
+  expect(
+    violations.map(({ id, nodes }) => `${id}: ${nodes.map((node) => node.html.slice(0, 160)).join(' | ')}`),
+  ).toEqual([]);
 }
 
 /** Text that's too small, and text or pages that don't fit. */
 const layoutProblems = (page: Page) =>
   page.evaluate(() => {
     const problems = new Set<string>();
+    const isSkipped = (element: Element) =>
+      !element.checkVisibility() || element.closest('script, style, title, .sr-only') !== null;
+    // Text that's only for screen readers is a single pixel.
+    const isForScreenReaders = (box: DOMRect, style: CSSStyleDeclaration) =>
+      box.width <= 1 || box.height <= 1 || style.clipPath === 'inset(50%)';
+    const isCutOff = (element: Element, box: DOMRect) => {
+      for (let parent = element.parentElement; parent; parent = parent.parentElement) {
+        if (getComputedStyle(parent).overflowX === 'visible') continue;
+        const edge = parent.getBoundingClientRect();
+        return box.right > edge.right + 1 || box.left < edge.left - 1;
+      }
+      return false;
+    };
     const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
     while (walker.nextNode()) {
       const text = walker.currentNode.textContent?.trim();
       const element = walker.currentNode.parentElement;
-      if (!text || !element || !element.checkVisibility() || element.closest('script, style, title, .sr-only')) continue;
+      if (!text || !element || isSkipped(element)) continue;
       const style = getComputedStyle(element);
       const range = document.createRange();
       range.selectNodeContents(walker.currentNode);
       const box = range.getBoundingClientRect();
-      // Text that's only for screen readers is a single pixel.
-      if (box.width <= 1 || box.height <= 1 || style.clipPath === 'inset(50%)') continue;
+      if (isForScreenReaders(box, style)) continue;
       if (parseFloat(style.fontSize) < 13) problems.add(`Under 13 pixels: ${text}`);
       if (box.right > window.innerWidth + 1) problems.add(`Off the side of the window: ${text}`);
-      for (let parent = element.parentElement; parent; parent = parent.parentElement) {
-        if (getComputedStyle(parent).overflowX === 'visible') continue;
-        const edge = parent.getBoundingClientRect();
-        if (box.right > edge.right + 1 || box.left < edge.left - 1) problems.add(`Cut off: ${text}`);
-        break;
-      }
+      if (isCutOff(element, box)) problems.add(`Cut off: ${text}`);
     }
     if (document.documentElement.scrollWidth > window.innerWidth) problems.add('The page scrolls sideways');
     return [...problems];

@@ -47,7 +47,9 @@ def test_some_deals_are_late_and_others_are_due_in_the_months_ahead(samples):
 def test_follow_ups_are_overdue_and_upcoming(samples):
     for now, data in samples:
         today = now.date()
-        due = [row["follow_up_date"] for row in data["activities"] if row["follow_up_date"] and not row["follow_up_done"]]
+        due = [
+            row["follow_up_date"] for row in data["activities"] if row["follow_up_date"] and not row["follow_up_done"]
+        ]
         assert sum(day < today for day in due) >= 3
         assert sum(today <= day <= today + timedelta(days=7) for day in due) >= 3
         assert any(day > today + timedelta(days=7) for day in due)

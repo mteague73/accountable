@@ -7,7 +7,12 @@ TODAY = "2026-12-15"
 
 @pytest.fixture
 def new_deal(add) -> dict:
-    return {"name": "Field crew phones", "organization_id": add.organization(), "value": 37800, "close_date": "2027-01-08"}
+    return {
+        "name": "Field crew phones",
+        "organization_id": add.organization(),
+        "value": 37800,
+        "close_date": "2027-01-08",
+    }
 
 
 def history(api, deal_id: int) -> list[tuple[str, str]]:

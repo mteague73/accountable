@@ -90,7 +90,9 @@ function Rows<Row extends { id: number; name: string }>({
         </SearchField>
         {filter?.control(found)}
         <p role="status" className="ml-auto pr-2 text-muted">
-          {shown.length === rows.length ? counted(rows.length, one) : `${shown.length.toLocaleString('en-US')} of ${counted(rows.length, one)}`}
+          {shown.length === rows.length
+            ? counted(rows.length, one)
+            : `${shown.length.toLocaleString('en-US')} of ${counted(rows.length, one)}`}
         </p>
       </div>
       {shown.length > 0 ? (
@@ -106,7 +108,9 @@ function Rows<Row extends { id: number; name: string }>({
           onDelete={onDelete}
         />
       ) : (
-        <Empty action={<Button onPress={view.clear}>Clear search</Button>}>{`No ${title.toLowerCase()} match your search.`}</Empty>
+        <Empty
+          action={<Button onPress={view.clear}>Clear search</Button>}
+        >{`No ${title.toLowerCase()} match your search.`}</Empty>
       )}
     </div>
   );

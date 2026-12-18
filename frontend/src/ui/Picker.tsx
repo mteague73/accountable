@@ -10,7 +10,17 @@ import {
   Popover,
   Virtualizer,
 } from 'react-aria-components';
-import { ChevronDown, FIELD, FieldLabel, ICON_BUTTON, INPUT, OPTION, POPOVER, Problem, type FieldProps } from './fields';
+import {
+  ChevronDown,
+  FIELD,
+  FieldLabel,
+  ICON_BUTTON,
+  INPUT,
+  OPTION,
+  POPOVER,
+  Problem,
+  type FieldProps,
+} from './fields';
 
 export type PickerChoice = {
   id: number;
@@ -69,7 +79,10 @@ export function Picker({
       <Problem>{error}</Problem>
       <Popover className={POPOVER}>
         <Virtualizer layout={ListLayout} layoutOptions={{ estimatedRowHeight: 38 }}>
-          <ListBox<PickerChoice> className="max-h-72 w-full overflow-y-auto outline-none" renderEmptyState={() => NOTHING_FOUND}>
+          <ListBox<PickerChoice>
+            className="max-h-72 w-full overflow-y-auto outline-none"
+            renderEmptyState={() => NOTHING_FOUND}
+          >
             {(choice) => (
               <ListBoxItem id={choice.id} textValue={choice.name} className={OPTION}>
                 <span className="min-w-0 wrap-break-word">{choice.name}</span>

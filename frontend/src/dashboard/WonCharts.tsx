@@ -1,4 +1,16 @@
-import { Area, AreaChart, Bar, BarChart, CartesianGrid, LabelList, Tooltip, XAxis, YAxis } from 'recharts';
+import {
+  Area,
+  AreaChart,
+  Bar,
+  BarChart,
+  CartesianGrid,
+  LabelList,
+  Rectangle,
+  Tooltip,
+  XAxis,
+  YAxis,
+  type BarShapeProps,
+} from 'recharts';
 import type { Month } from '../api/types';
 import { counted, money, monthAndYear, monthName, shortMoney } from '../lib/format';
 import { ChartArea, FIGURES, named, tipFor } from './parts';
@@ -37,7 +49,11 @@ const FILL = { width: '100%', height: '100%' };
 function notable(months: Month[]) {
   const latest = months.length - 1;
   const best = months.reduce((at, month, index) => (month.revenue > months[at]!.revenue ? index : at), 0);
-  return { best, latest, includes: (index: number) => index === latest || (index === best && months[best]!.revenue > 0) };
+  return {
+    best,
+    latest,
+    includes: (index: number) => index === latest || (index === best && months[best]!.revenue > 0),
+  };
 }
 
 export function RevenueChart({ months }: { months: Month[] }) {
@@ -119,6 +135,9 @@ export function RevenueChart({ months }: { months: Month[] }) {
   );
 }
 
+/** Recharts leaves out a bar with no height, and the 0 above it, unless the bar draws itself. */
+const CountBar = (props: BarShapeProps) => <Rectangle {...props} />;
+
 export const DealsWonChart = ({ months }: { months: Month[] }) => (
   <ChartArea
     title="Deals won each month"
@@ -138,7 +157,7 @@ export const DealsWonChart = ({ months }: { months: Month[] }) => (
       <XAxis {...MONTHS} />
       <YAxis hide domain={[0, 'dataMax']} />
       <Tooltip content={Tip} cursor={{ fill: WHITE, fillOpacity: 0.1 }} isAnimationActive={false} />
-      <Bar dataKey="count" fill={MIST} maxBarSize={28} radius={[4, 4, 0, 0]} isAnimationActive={false}>
+      <Bar dataKey="count" shape={CountBar} fill={MIST} maxBarSize={28} radius={[4, 4, 0, 0]} isAnimationActive={false}>
         <LabelList position="top" offset={7} fill={WHITE} {...FIGURES} />
       </Bar>
     </BarChart>

@@ -97,4 +97,6 @@ def test_times_keep_their_time_zone(add):
 def test_a_time_without_a_time_zone_is_refused(add):
     contact = add.contact()
     with pytest.raises(StatementError, match="needs a time zone"), write() as conn:
-        conn.execute(update(tables.contacts).where(tables.contacts.c.id == contact).values(created_at=datetime(2026, 1, 1)))
+        conn.execute(
+            update(tables.contacts).where(tables.contacts.c.id == contact).values(created_at=datetime(2026, 1, 1))
+        )

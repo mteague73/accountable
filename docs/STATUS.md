@@ -35,6 +35,10 @@
   - `.mcp.json` names an exact version of the Playwright MCP server, 0.0.88, and no longer takes whichever is newest.
 - **Docs ready for future changes:** on Dec 18, 2026, `docs/spec.md` was rewritten to describe the whole product as it stands, checked against the code, and it's now the authority instead of the intent. Each change has a folder, `docs/changes/<branch name>/`, with its `intent.md` and `plan.md`, and the MVP's are in `docs/changes/mvp/`. `AGENTS.md` and `docs/review.md` match. No code changed.
 - **Coding standards linked:** on Dec 18, 2026, `AGENTS.md` points to `docs/STANDARDS.md`, and `docs/review.md` has a pass that checks each change against it. No code changed.
+- **`npm run check` added:** on Dec 18, 2026, with `npm run check:quick` and `npm run format`. `AGENTS.md` says what each one runs, and `docs/TECH_STACK.md` which tools. The full check passes from a clean install in about 3.5 minutes, with 244 backend, 358 frontend and script, and 73 end-to-end tests. With a badly written file added, it reported the failures and exited with an error.
+  - **Coverage:** 97% of the backend, and 94% of the frontend and scripts, up from 49%. `npm test` now fails under 80%. The scripts on their own are at 65%, because starting the app and installing packages are only covered by the end-to-end tests.
+  - **What the checks found** is fixed, with no rule turned off or loosened. Dialogs now choose where the keyboard starts themselves, in `frontend/src/ui/Dialog.tsx`. The dashboard's Follow-ups and Recent activity lists are no longer Tab stops of their own, because everything in them is, and that scrolls them.
+  - **A bug found on the way:** Deals won left out the 0 over a month with no wins. It has a test that failed before its fix, and was checked in Chrome.
 
 ### Checked by hand on Dec 16, 2026
 
@@ -52,6 +56,8 @@
 
 ### Good to know
 
+- ESLint gives one warning, which doesn't fail the check: React's compiler would skip `frontend/src/pipeline/Column.tsx`, because of TanStack Virtual. Accountable doesn't use that compiler, so nothing is affected.
+- A sort column that doesn't exist, typed into a table's address by hand (`/contacts?sort=shoe-size`), leaves the table unsorted instead of using its usual order. The spec doesn't say what should happen.
 - Marigold and Coral are close in color, and some stage colors are pale against white. The brand sets them, so every bar also has its stage name and value beside it.
 - `@internationalized/date` 3.12.4 is used for the date fields. It comes with React Aria, and isn't in the plan's list of versions.
 
@@ -69,7 +75,10 @@
 | Command | What it does |
 |---|---|
 | `npm run dev` | Starts Accountable |
-| `npm test` | Runs every check and test. It uses its own ports and database, so your data isn't touched and the app can stay open. It needs Google Chrome. |
+| `npm run check` | Runs every check and test. It uses its own ports and database, so your data isn't touched and the app can stay open. It needs Google Chrome and gitleaks. |
+| `npm run check:quick` | The same without the end-to-end tests, in about a minute |
+| `npm test` | Runs only the TypeScript checks and the tests |
+| `npm run format` | Fixes the formatting |
 | `npm run seed` | Puts the sample data back. It asks first, and saves a copy of your data in `data/backups/`. |
 
 Your data is in `data/accountable.db`, which git ignores. To go back to an earlier copy, stop the app and put the copy from `data/backups/` in its place.

@@ -12,7 +12,10 @@ test('an organization can be added, found, sorted, edited and deleted', async ({
   await form(page).getByRole('combobox', { name: 'Industry' }).fill('Manu');
   await page.getByRole('option', { name: 'Manufacturing' }).click();
   await press(page, 'Add organization');
-  await expect(message(page, 'Added Ashgrove Print').getByRole('link')).toHaveAttribute('href', /^\/organizations\/\d+$/);
+  await expect(message(page, 'Added Ashgrove Print').getByRole('link')).toHaveAttribute(
+    'href',
+    /^\/organizations\/\d+$/,
+  );
   await tableCount(page, '16 organizations');
 
   await page.getByRole('searchbox').fill('PRINT manufacturing');
@@ -108,14 +111,9 @@ test('a deal can be added, found, sorted, edited and deleted', async ({ page }) 
 
   await page.getByRole('searchbox').fill('');
   await page.getByRole('button', { name: 'Stage' }).click();
-  await expect.poll(async () => (await column(page, 'Stage')).slice(0, 6)).toEqual([
-    'New',
-    'New',
-    'New',
-    'New',
-    'New',
-    'Qualified',
-  ]);
+  await expect
+    .poll(async () => (await column(page, 'Stage')).slice(0, 6))
+    .toEqual(['New', 'New', 'New', 'New', 'New', 'Qualified']);
 
   await page.reload();
   await expect(row(page, 'Yard lighting')).toContainText('$13,750');

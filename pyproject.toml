@@ -14,6 +14,9 @@ dependencies = [
 dev = [
     "httpx==0.29.0",
     "pytest==9.2.0",
+    "pytest-cov==7.1.0",
+    "ruff==0.17.8",
+    "ty==1.5.0",
 ]
 
 [build-system]
@@ -30,3 +33,27 @@ filterwarnings = [
     # FastAPI's test client says this about httpx, which still works.
     "ignore:Using `httpx` with `starlette.testclient` is deprecated",
 ]
+
+[tool.ruff]
+src = ["backend"]
+line-length = 120
+
+[tool.ruff.lint]
+extend-select = ["C901"]
+mccabe.max-complexity = 15
+
+[tool.ty.src]
+include = ["backend"]
+
+[tool.ty.terminal]
+# Otherwise a warning is printed and the check still passes.
+error-on-warning = true
+
+[tool.coverage.run]
+source = ["accountable"]
+branch = true
+
+[tool.coverage.report]
+fail_under = 80
+show_missing = true
+skip_covered = true

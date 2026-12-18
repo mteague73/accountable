@@ -4,7 +4,7 @@ from datetime import datetime
 from typing import Annotated, Any
 
 from fastapi import Depends
-from sqlalchemy import Connection, Table, func, select
+from sqlalchemy import Connection, Table, func, insert, select
 
 from accountable.tables import activities, contacts, deals, organizations
 
@@ -44,6 +44,11 @@ def find(conn: Connection, table: Table, record_id: int) -> dict[str, Any]:
     if row is None:
         raise NotFound(table)
     return dict(row)
+
+
+def add(conn: Connection, table: Table, values: dict[str, Any]) -> int:
+    """Adds a record and returns its id."""
+    return conn.execute(insert(table).values(values).returning(table.c.id)).scalar_one()
 
 
 def only_one(records: list[dict[str, Any]], table: Table) -> dict[str, Any]:

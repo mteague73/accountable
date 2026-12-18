@@ -7,12 +7,12 @@ import argparse
 import os
 import sqlite3
 import sys
-from collections.abc import Callable
+from collections.abc import Callable, Sequence
 from contextlib import closing
 from datetime import datetime
 from pathlib import Path
 
-from sqlalchemy import Connection, insert, select
+from sqlalchemy import Connection, Row, insert, select
 from sqlalchemy.exc import SQLAlchemyError
 
 from accountable import sample_data
@@ -59,10 +59,8 @@ def create_if_missing(live: Path, now: datetime) -> bool:
     return True
 
 
-def everything_in(conn: Connection) -> dict[str, list]:
-    return {
-        table.name: conn.execute(select(table).order_by(table.c.id)).all() for table in metadata.sorted_tables
-    }
+def everything_in(conn: Connection) -> dict[str, Sequence[Row]]:
+    return {table.name: conn.execute(select(table).order_by(table.c.id)).all() for table in metadata.sorted_tables}
 
 
 def save_copy(live: Path, now: datetime) -> Path:
@@ -79,7 +77,9 @@ def save_copy(live: Path, now: datetime) -> Path:
         with open_database(live).connect() as conn:
             original = everything_in(conn)
             with closing(sqlite3.connect(copy)) as target:
-                conn.connection.driver_connection.backup(target)
+                source = conn.connection.driver_connection
+                assert source is not None, "An open connection always has one"
+                source.backup(target)
             with open_database(copy).connect() as copied:
                 if everything_in(copied) != original:
                     raise CopyFailed("The copy doesn't match the original.")

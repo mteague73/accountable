@@ -29,7 +29,17 @@ export function Waiting() {
 }
 
 /** A page that says something isn't here, with a way onwards. */
-export function Missing({ title, children, to, link }: { title: string; children: ReactNode; to: string; link: string }) {
+export function Missing({
+  title,
+  children,
+  to,
+  link,
+}: {
+  title: string;
+  children: ReactNode;
+  to: string;
+  link: string;
+}) {
   return (
     <div className="grid max-w-[560px] gap-4 py-10">
       <title>{`${title} · Accountable`}</title>
@@ -47,7 +57,9 @@ export const Broken = () => (
   <div role="alert" className="grid max-w-[560px] justify-items-start gap-4 py-10">
     <title>Something went wrong · Accountable</title>
     <h1 className="text-title tracking-[-0.035em]">This screen stopped working</h1>
-    <p>Everything you've saved is still there. Refresh the page to try again, or choose another section from the menu.</p>
+    <p>
+      Everything you've saved is still there. Refresh the page to try again, or choose another section from the menu.
+    </p>
     <Button look="main" onPress={() => window.location.reload()}>
       Refresh the page
     </Button>
@@ -56,7 +68,10 @@ export const Broken = () => (
 
 function Problem({ error, onRetry }: { error: unknown; onRetry: () => void }) {
   return (
-    <div role="alert" className="mb-3 flex items-center justify-between gap-4 rounded-panel bg-panel px-[18px] py-4 text-alert">
+    <div
+      role="alert"
+      className="mb-3 flex items-center justify-between gap-4 rounded-panel bg-panel px-[18px] py-4 text-alert"
+    >
       {messageOf(error)}
       <Button onPress={onRetry}>Try again</Button>
     </div>

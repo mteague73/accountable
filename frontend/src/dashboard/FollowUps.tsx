@@ -56,10 +56,13 @@ export function FollowUps({ followUps: { overdue, upcoming } }: Props) {
   );
 
   const heading = 'mt-2 mb-px flex items-center gap-2 text-list';
-  const count = (activities: Activity[]) => <span className="num text-small font-normal text-muted">{activities.length}</span>;
+  const count = (activities: Activity[]) => (
+    <span className="num text-small font-normal text-muted">{activities.length}</span>
+  );
   return (
     <Panel title="Follow-ups" className="flex min-h-0 flex-col">
-      <div ref={list} tabIndex={0} role="group" aria-label="Follow-ups" className="scroller">
+      {/* Each item can be reached with the keyboard, which scrolls the list, so it needn't be itself. */}
+      <div ref={list} tabIndex={-1} role="group" aria-label="Follow-ups" className="scroller">
         {overdue.length + upcoming.length === 0 && (
           <p className="mt-2 text-list text-muted">
             Nothing to follow up in the next 7 days. Add a follow-up date when you log an activity, and it shows here.

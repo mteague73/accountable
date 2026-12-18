@@ -113,7 +113,12 @@ export function Column({ stage, deals, today, heights, onAdd }: Props) {
                         snapshot={cardSnapshot}
                         index={item.index}
                         // `top` and not `transform`, which the drag and drop library uses itself.
-                        style={{ position: 'absolute', top: item.start, left: MARGIN, right: marginBeside(scroller.current) }}
+                        style={{
+                          position: 'absolute',
+                          top: item.start,
+                          left: MARGIN,
+                          right: marginBeside(scroller.current),
+                        }}
                         ref={(element) => {
                           card.innerRef(element);
                           virtual.measureElement(element);

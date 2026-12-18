@@ -1,11 +1,11 @@
 from typing import Any
 
 from fastapi import APIRouter
-from sqlalchemy import Connection, delete, insert, select, update
+from sqlalchemy import Connection, delete, select, update
 
 from accountable import timeline
 from accountable.database import read, write
-from accountable.routes.common import Now, check_links, count, find, only_one
+from accountable.routes.common import Now, add, check_links, count, find, only_one
 from accountable.routes.deals import deal_records
 from accountable.schemas import ContactChange, NewContact
 from accountable.tables import activities, contacts, deals, organizations
@@ -54,8 +54,7 @@ def add_contact(new: NewContact, now: Now):
     with write() as conn:
         values = new.model_dump()
         check_links(conn, values, organization_id=organizations)
-        added = conn.execute(insert(contacts).values(created_at=now, **values))
-        return contact_record(conn, added.inserted_primary_key.id)
+        return contact_record(conn, add(conn, contacts, {**values, "created_at": now}))
 
 
 @router.get("/{contact_id}")

@@ -2,11 +2,11 @@ from datetime import datetime
 from typing import Any
 
 from fastapi import APIRouter
-from sqlalchemy import Connection, delete, insert, update
+from sqlalchemy import Connection, delete, update
 
 from accountable import timeline
 from accountable.database import write
-from accountable.routes.common import Invalid, Now, check_links, find
+from accountable.routes.common import Invalid, Now, add, check_links, find
 from accountable.schemas import ActivityChange, NewActivity
 from accountable.tables import activities, contacts, deals
 
@@ -34,8 +34,7 @@ def log_activity(new: NewActivity, now: Now):
     with write() as conn:
         values = _tidy(new.model_dump())
         _check(conn, values, now)
-        added = conn.execute(insert(activities).values(created_at=now, **values))
-        return timeline.activity(conn, added.inserted_primary_key.id)
+        return timeline.activity(conn, add(conn, activities, {**values, "created_at": now}))
 
 
 @router.patch("/{activity_id}")

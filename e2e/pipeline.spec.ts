@@ -119,7 +119,10 @@ test("a move that can't be saved goes back, with a message", async ({ page, expe
   await page.route('**/api/deals/*/move', (route) => route.fulfill({ status: 500, body: '' }));
   await drag(page, 'Recipe database', { stage: 'Proposal' });
   await expect(
-    message(page, "Recipe database couldn't be moved. Can't reach Accountable. Check it's still running, then try again."),
+    message(
+      page,
+      "Recipe database couldn't be moved. Can't reach Accountable. Check it's still running, then try again.",
+    ),
   ).toBeVisible();
   expect(await cards(page, 'New')).toEqual(before);
   await expect(heading(page, 'New')).toHaveText(figures!);

@@ -1,4 +1,4 @@
-import { createBrowserRouter } from 'react-router';
+import type { RouteObject } from 'react-router';
 import { DashboardPage } from './dashboard/DashboardPage';
 import { PipelinePage } from './pipeline/PipelinePage';
 import { ContactPage } from './records/ContactPage';
@@ -10,7 +10,7 @@ import { OrganizationsPage } from './tables/OrganizationsPage';
 import { Layout } from './ui/Layout';
 import { Broken, Missing } from './ui/states';
 
-export const router = createBrowserRouter([
+export const routes: RouteObject[] = [
   {
     element: <Layout />,
     children: [
@@ -37,4 +37,4 @@ export const router = createBrowserRouter([
       },
     ],
   },
-]);
+];

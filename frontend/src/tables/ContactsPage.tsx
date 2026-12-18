@@ -50,7 +50,15 @@ export const CONTACT_COLUMNS: RecordColumn<Contact>[] = [
 const CHOICE =
   'rounded-lg px-3 py-1.5 text-list font-medium hover:bg-mist data-selected:bg-ink data-selected:text-white';
 
-function StatusFilter({ contacts, value, onChange }: { contacts: Contact[]; value: string; onChange: (status: string) => void }) {
+function StatusFilter({
+  contacts,
+  value,
+  onChange,
+}: {
+  contacts: Contact[];
+  value: string;
+  onChange: (status: string) => void;
+}) {
   const choices = [
     { id: 'all', name: 'All', count: contacts.length },
     ...STATUSES.map((status) => ({

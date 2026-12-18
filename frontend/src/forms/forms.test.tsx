@@ -231,7 +231,10 @@ describe('saving', () => {
   it("shows the backend's problems beside their fields, and keeps what was typed", async () => {
     fakeBackend({
       ...lists,
-      'POST /organizations': () => ({ status: 422, body: { errors: { website: 'Enter a web address like acme.com.' } } }),
+      'POST /organizations': () => ({
+        status: 422,
+        body: { errors: { website: 'Enter a web address like acme.com.' } },
+      }),
     });
     const user = await showDialog((close) => <OrganizationForm close={close} />);
     await user.type(box(/Name/), 'Quillon Software');

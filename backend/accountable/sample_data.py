@@ -58,7 +58,12 @@ ORGANIZATIONS = [
     ("Saltmarsh Brewing", "saltmarsh.example", "Food and drink", "Brewery and taproom. Busy from June to September."),
     ("Wexcombe Insurance", "wexcombe.example", "Insurance", "Everything over $50,000 needs a security review."),
     ("Redfern Builders", "redfern.example", "Construction", None),
-    ("Ostrander Manufacturing", "ostrander.example", "Manufacturing", "Family business. Ruth signs, Colin runs the plant."),
+    (
+        "Ostrander Manufacturing",
+        "ostrander.example",
+        "Manufacturing",
+        "Family business. Ruth signs, Colin runs the plant.",
+    ),
     ("Corwin & Hale Architects", "corwinhale.example", "Architecture", "Pays within a week. Likes short quotes."),
     ("Vantor Energy", "vantor.example", "Energy", "Field crews in three counties."),
     ("Umberline Textiles", "umberline.example", "Manufacturing", None),
@@ -130,7 +135,9 @@ DEALS = [
     SampleDeal("Cellar monitoring", "Saltmarsh Brewing", "Tomas Reyes", "qualified", 16400, -11, 52, (36,)),
     SampleDeal("Claims portal", "Wexcombe Insurance", "Amir Haddad", "qualified", 58000, 66, 41, (19,), probability=35),
     SampleDeal("Site safety app", "Redfern Builders", "Nadia Petrov", "qualified", 31000, 52, 23, (4,)),
-    SampleDeal("Plant maintenance plan", "Ostrander Manufacturing", "Ruth Ostrander", "proposal", 64000, 31, 58, (40, 9)),
+    SampleDeal(
+        "Plant maintenance plan", "Ostrander Manufacturing", "Ruth Ostrander", "proposal", 64000, 31, 58, (40, 9)
+    ),
     SampleDeal("Design file storage", "Corwin & Hale Architects", "Marcus Hale", "proposal", 22500, -4, 49, (33, 17)),
     SampleDeal("Field crew phones", "Vantor Energy", "Joel Vance", "proposal", 37800, 24, 37, (22, 8)),
     SampleDeal(
@@ -139,7 +146,9 @@ DEALS = [
     SampleDeal(
         "Clinic records move", "Juniper Ridge Clinics", "Dr. Lena Osei", "negotiation", 72000, 7, 76, (60, 35, 10)
     ),
-    SampleDeal("Support plan renewal", "Quillon Software", "Ingrid Solheim", "negotiation", 24000, -15, 63, (55, 38, 24)),
+    SampleDeal(
+        "Support plan renewal", "Quillon Software", "Ingrid Solheim", "negotiation", 24000, -15, 63, (55, 38, 24)
+    ),
     SampleDeal("Route planning", "Larkfield Logistics", "Priya Raman", "negotiation", 48500, 3, 70, (51, 29, 13)),
     SampleDeal(
         "Room booking upgrade",
@@ -153,7 +162,9 @@ DEALS = [
         probability=80,
     ),
     SampleDeal("Stock control system", "Tamarack Foods", "Grace Okafor", "won", 61000, (0, 1), 64, (50, 31, 12, 0)),
-    SampleDeal("Office network refresh", "Wexcombe Insurance", "Joanna Fielding", "won", 46000, (1, 24), 58, (44, 26, 9, 0)),
+    SampleDeal(
+        "Office network refresh", "Wexcombe Insurance", "Joanna Fielding", "won", 46000, (1, 24), 58, (44, 26, 9, 0)
+    ),
     SampleDeal("Delivery tracking", "Saltmarsh Brewing", "Ansel Moreau", "won", 31500, (1, 17), 42, (35, 20, 9, 0)),
     SampleDeal("Reception screens", "Brightwater Dental", "Imani Wells", "won", 14500, (1, 5), 25, (18, 11, 6, 0)),
     SampleDeal("Meter reading app", "Vantor Energy", "Derek Osgood", "won", 52000, (2, 21), 66, (48, 30, 14, 0)),
@@ -167,13 +178,23 @@ DEALS = [
     SampleDeal("Fleet tablets", "Larkfield Logistics", "Dale Whitcomb", "won", 38000, (6, 25), 48, (36, 21, 8, 0)),
     SampleDeal("Order forms", "Umberline Textiles", "Noor Siddiqui", "won", 19500, (6, 11), 27, (20, 12, 5, 0)),
     SampleDeal("Clinic phones", "Juniper Ridge Clinics", "Samir Kapoor", "won", 26500, (7, 20), 35, (26, 15, 7, 0)),
-    SampleDeal("Drawing archive", "Corwin & Hale Architects", "Vivian Corwin", "won", 33000, (8, 16), 43, (33, 19, 8, 0)),
+    SampleDeal(
+        "Drawing archive", "Corwin & Hale Architects", "Vivian Corwin", "won", 33000, (8, 16), 43, (33, 19, 8, 0)
+    ),
     SampleDeal("Bakery tills", "Maple & Finch Bakery", "Hannah Finch", "won", 17000, (9, 26), 22, (16, 9, 4, 0)),
     SampleDeal("Payroll setup", "Redfern Builders", "Frank Redfern", "won", 24000, (9, 12), 38, (29, 16, 7, 0)),
     SampleDeal("Supplier portal", "Tamarack Foods", "Grace Okafor", "won", 28500, (10, 18), 45, (34, 20, 9, 0)),
     SampleDeal("Laptop rollout", "Quillon Software", "Ingrid Solheim", "won", 21000, (11, 22), 31, (23, 14, 6, 0)),
     SampleDeal(
-        "Depot cameras", "Larkfield Logistics", "Dale Whitcomb", "lost", 45000, -33, 47, (30, 15, 0), lost_from="proposal"
+        "Depot cameras",
+        "Larkfield Logistics",
+        "Dale Whitcomb",
+        "lost",
+        45000,
+        -33,
+        47,
+        (30, 15, 0),
+        lost_from="proposal",
     ),
     SampleDeal(
         "Loyalty cards", "Maple & Finch Bakery", "Hannah Finch", "lost", 12000, -76, 26, (14, 0), lost_from="qualified"
@@ -189,9 +210,19 @@ DEALS = [
         (45, 28, 12, 0),
         lost_from="negotiation",
     ),
-    SampleDeal("School website", "Thornbury Schools", "Margaret Ashdown", "lost", 8500, -195, 19, (0,), lost_from="new"),
     SampleDeal(
-        "Sample tracking", "Umberline Textiles", "Patrick Umber", "lost", 26000, -230, 40, (27, 13, 0), lost_from="proposal"
+        "School website", "Thornbury Schools", "Margaret Ashdown", "lost", 8500, -195, 19, (0,), lost_from="new"
+    ),
+    SampleDeal(
+        "Sample tracking",
+        "Umberline Textiles",
+        "Patrick Umber",
+        "lost",
+        26000,
+        -230,
+        40,
+        (27, 13, 0),
+        lost_from="proposal",
     ),
 ]
 
@@ -381,7 +412,9 @@ CONTACT_ACTIVITIES = [
     Entry(6, "10:30", "call", "Share two customer references", contact="Priya Raman", due=-1),
     Entry(3, "14:10", "email", "Asked how other caterers take orders.", contact="Jerome Baptiste"),
     Entry(10, "11:00", "call", "Call Jerome once the busy season is over", contact="Jerome Baptiste", due=14),
-    Entry(16, "09:20", "note", "Introduced by Claire Donnelly. Does the books for six shops.", contact="Wendy Castellano"),
+    Entry(
+        16, "09:20", "note", "Introduced by Claire Donnelly. Does the books for six shops.", contact="Wendy Castellano"
+    ),
     Entry(20, "12:45", "call", "Advises two firms that need a new stock system.", contact="Arthur Pell", done_after=6),
     Entry(34, "10:05", "note", "Had coffee. Worth keeping in touch every quarter.", contact="Arthur Pell"),
     Entry(25, "16:50", "email", "Wants to sell plants online.", contact="Zoe Hartigan"),
@@ -394,7 +427,9 @@ CONTACT_ACTIVITIES = [
     Entry(97, "11:15", "note", "Would like reading tablets for the library.", contact="Elise Boudreau"),
     Entry(112, "16:15", "email", "Thanked Grace for the introduction to Paula.", contact="Grace Okafor", done_after=7),
     Entry(140, "09:30", "call", "Yearly catch-up. No problems to report.", contact="Samir Kapoor"),
-    Entry(168, "13:40", "call", "Likes having every support email in one place.", contact="Mateo Vargas", done_after=10),
+    Entry(
+        168, "13:40", "call", "Likes having every support email in one place.", contact="Mateo Vargas", done_after=10
+    ),
     Entry(205, "10:25", "email", "Asked for a copy of the last invoice.", contact="Nolan Pryce"),
     Entry(247, "14:55", "call", "Checked in after the tills went live. All good.", contact="Hannah Finch"),
     Entry(290, "11:45", "note", "Frank would recommend us to other builders.", contact="Frank Redfern"),
@@ -423,10 +458,10 @@ def build(now: datetime) -> dict[str, list[dict[str, Any]]]:
 
     def moment(last_day: date, days: int, at: str | float) -> datetime:
         """`days` before a day, at a time, in UTC. Never later than now."""
-        if isinstance(at, float):
-            local = now - timedelta(days=days, hours=at)
-        else:
+        if isinstance(at, str):
             local = min(datetime.combine(last_day - timedelta(days=days), time.fromisoformat(at)), now)
+        else:
+            local = now - timedelta(days=days, hours=at)
         return local.astimezone(UTC)
 
     added = moment(today, ADDED_DAYS_AGO, "09:00")

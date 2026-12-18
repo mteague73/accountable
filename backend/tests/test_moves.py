@@ -54,7 +54,14 @@ def test_to_an_empty_column(api, move):
 
 @pytest.mark.parametrize(
     ("name", "above", "expected"),
-    [("c", "a", "cab"), ("c", "b", "acb"), ("a", "c", "bac"), ("a", None, "bca"), ("a", "b", "abc"), ("c", None, "abc")],
+    [
+        ("c", "a", "cab"),
+        ("c", "b", "acb"),
+        ("a", "c", "bac"),
+        ("a", None, "bca"),
+        ("a", "b", "abc"),
+        ("c", None, "abc"),
+    ],
 )
 def test_within_its_own_column_only_its_place_changes(api, board, move, name, above, expected):
     before = api.get(f"/deals/{board[name]}").json()
@@ -75,7 +82,10 @@ def test_each_move_to_another_stage_adds_one_entry(api, board, move):
     move("a", "proposal", "d")
     move("a", "negotiation", None)
     entries = history(api, board["a"])
-    assert [(row["from_stage"], row["to_stage"]) for row in entries] == [("proposal", "negotiation"), ("new", "proposal")]
+    assert [(row["from_stage"], row["to_stage"]) for row in entries] == [
+        ("proposal", "negotiation"),
+        ("new", "proposal"),
+    ]
     assert all(row["deal"] == {"id": board["a"], "name": "a"} for row in entries)
 
 

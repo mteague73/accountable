@@ -38,7 +38,11 @@ const sorting = (name: string) => screen.getByRole('columnheader', { name }).get
 
 describe('sorting', () => {
   it('sorts by a heading, then the other way round', async () => {
-    const deals = [deal(1, 'Beta', { value: 9000 }), deal(2, 'Alpha', { value: 10000 }), deal(3, 'Gamma', { value: 200 })];
+    const deals = [
+      deal(1, 'Beta', { value: 9000 }),
+      deal(2, 'Alpha', { value: 10000 }),
+      deal(3, 'Gamma', { value: 200 }),
+    ];
     const { user } = show(<Table rows={deals} columns={dealColumns(TODAY)} />);
     expect(names()).toEqual(['Alpha', 'Beta', 'Gamma']);
 

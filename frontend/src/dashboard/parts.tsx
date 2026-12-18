@@ -21,7 +21,11 @@ export function tipFor<Item>(describe: (item: Item) => { title: string; rows: Ro
     const item = payload?.[0]?.payload as Item | undefined;
     const { title, rows } = active && item ? describe(item) : { title: '', rows: [] };
     return (
-      <div role="status" aria-live="assertive" className={title && 'rounded-lg bg-panel px-3 py-2 text-ink shadow-card'}>
+      <div
+        role="status"
+        aria-live="assertive"
+        className={title && 'rounded-lg bg-panel px-3 py-2 text-ink shadow-card'}
+      >
         {title && <p className="text-small text-muted">{title}</p>}
         {rows.map(([name, value]) => (
           <p key={name} className="flex justify-between gap-4 text-list whitespace-nowrap">

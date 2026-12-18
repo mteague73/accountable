@@ -1,0 +1,9 @@
+# For scanning the files in this folder. `npm run check` also scans git's history, with gitleaks' own rules
+# and without this file, so a .env that's committed by mistake is still found.
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Git ignores both: your own keys, and the packages that uv installs"
+paths = ['''^\.env$''', '''^\.venv/''']

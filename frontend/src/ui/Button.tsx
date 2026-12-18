@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import type { ReactNode, Ref } from 'react';
 import { Button as AriaButton, type ButtonProps } from 'react-aria-components';
 
 const LOOKS = {
@@ -18,6 +18,7 @@ type Props = Omit<ButtonProps, 'className' | 'children'> & {
   look?: keyof typeof LOOKS;
   size?: keyof typeof SIZES;
   children: ReactNode;
+  ref?: Ref<HTMLButtonElement>;
 };
 
 export function Button({ look = 'quiet', size = 'normal', ...props }: Props) {

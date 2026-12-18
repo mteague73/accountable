@@ -6,7 +6,9 @@ from fastapi.testclient import TestClient
 from accountable.app import app
 
 
-@pytest.mark.parametrize("host", ["evil.example", "accountable.example:8000", "192.168.1.20:8000", "localhost.evil.example"])
+@pytest.mark.parametrize(
+    "host", ["evil.example", "accountable.example:8000", "192.168.1.20:8000", "localhost.evil.example"]
+)
 def test_requests_for_another_host_name_are_refused(api, host):
     reply = api.get("/dashboard", headers={"host": host})
     assert reply.status_code == 400
@@ -22,9 +24,7 @@ def test_no_other_site_is_given_permission(api):
     origin = {"origin": "https://evil.example"}
     reply = api.get("/organizations", headers=origin)
     assert not [name for name in reply.headers if name.startswith("access-control")]
-    asking_first = api.options(
-        "/organizations/1", headers={**origin, "access-control-request-method": "DELETE"}
-    )
+    asking_first = api.options("/organizations/1", headers={**origin, "access-control-request-method": "DELETE"})
     assert asking_first.status_code == 405
     assert not [name for name in asking_first.headers if name.startswith("access-control")]
 

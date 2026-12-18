@@ -39,8 +39,7 @@ function FollowUp({ activity }: { activity: Activity & { follow_up_date: string 
   return (
     <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-list">
       <span>
-        Follow-up{' '}
-        <span className={`num ${isOverdue ? 'text-alert' : ''}`}>{formatDate(activity.follow_up_date)}</span>
+        Follow-up <span className={`num ${isOverdue ? 'text-alert' : ''}`}>{formatDate(activity.follow_up_date)}</span>
       </span>
       {isOverdue && <AlertTag>Overdue</AlertTag>}
       <CheckField
@@ -96,7 +95,15 @@ const StageEntry = ({ change }: { change: StageChange }) => (
 );
 
 /** Everything that has happened, newest first. */
-export function Timeline({ entries, ifEmpty, action }: { entries: TimelineEntry[]; ifEmpty: string; action?: ReactNode }) {
+export function Timeline({
+  entries,
+  ifEmpty,
+  action,
+}: {
+  entries: TimelineEntry[];
+  ifEmpty: string;
+  action?: ReactNode;
+}) {
   return (
     <Panel title="Timeline">
       {entries.length === 0 && <Empty action={action}>{ifEmpty}</Empty>}

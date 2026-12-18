@@ -10,18 +10,20 @@ import { useForm } from './useForm';
 
 type Props = { contact?: Contact; close: () => void };
 
+const startingValues = (contact: Contact | undefined) => ({
+  name: contact?.name ?? '',
+  email: contact?.email ?? '',
+  phone: contact?.phone ?? '',
+  job_title: contact?.job_title ?? '',
+  organization_id: contact?.organization?.id ?? null,
+  status: contact?.status ?? ('lead' as Status),
+});
+
 export function ContactForm({ contact, close }: Props) {
   const { data: organizations = [] } = useOrganizations();
 
   const { field, dialog } = useForm({
-    start: {
-      name: contact?.name ?? '',
-      email: contact?.email ?? '',
-      phone: contact?.phone ?? '',
-      job_title: contact?.job_title ?? '',
-      organization_id: contact?.organization?.id ?? null,
-      status: contact?.status ?? ('lead' as Status),
-    },
+    start: startingValues(contact),
     check: ({ name, email, organization_id }) => ({
       name: checkName(name),
       email: checkEmail(email),
@@ -50,7 +52,7 @@ export function ContactForm({ contact, close }: Props) {
       onClose={close}
       {...dialog}
     >
-      <TextField label="Name" isRequired autoFocus {...field('name')} />
+      <TextField label="Name" isRequired {...field('name')} />
       <div className="grid grid-cols-2 gap-4">
         <TextField label="Email" type="email" {...field('email')} />
         <TextField label="Phone" type="tel" {...field('phone')} />

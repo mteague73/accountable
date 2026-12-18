@@ -7,6 +7,8 @@ import { fileURLToPath } from 'node:url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const START_LIMIT_MS = 90_000;
 
+export type Ports = { web: number; api: number };
+
 /** Accountable itself, started the way a person starts it, with its own ports and database. */
 export class App {
   readonly folder = mkdtempSync(path.join(os.tmpdir(), 'accountable-e2e-'));
@@ -16,9 +18,7 @@ export class App {
   private readonly env: NodeJS.ProcessEnv;
   private running: ChildProcess | undefined;
 
-  constructor(worker: number) {
-    const web = 5210 + worker;
-    const api = 8110 + worker;
+  constructor({ web, api }: Ports) {
     this.url = `http://localhost:${web}`;
     this.apiUrl = `http://127.0.0.1:${api}/api`;
     this.env = {

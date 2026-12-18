@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useContacts, useOrganizations, useSaveDeal } from '../api/queries';
-import type { Deal, Stage } from '../api/types';
+import type { Deal, DealFields, Stage } from '../api/types';
 import { isOpen, STAGE_NAMES, STAGES, USUAL_PROBABILITY } from '../lib/stages';
 import { useToday } from '../lib/today';
 import { FormDialog } from '../ui/Dialog';
@@ -20,21 +20,40 @@ type Props = {
   close: () => void;
 };
 
+type Values = Omit<DealFields, 'organization_id' | 'value' | 'probability' | 'close_date'> & {
+  organization_id: number | null;
+  value: number | null;
+  probability: number | null;
+  close_date: string | null;
+};
+
+const blank = (stage: Stage, today: string): Values => ({
+  name: '',
+  organization_id: null,
+  contact_id: null,
+  stage,
+  value: null,
+  probability: USUAL_PROBABILITY[stage],
+  close_date: isOpen(stage) ? null : today,
+});
+
+const valuesOf = ({ name, organization, contact, stage, value, probability, close_date }: Deal): Values => ({
+  name,
+  organization_id: organization.id,
+  contact_id: contact?.id ?? null,
+  stage,
+  value,
+  probability,
+  close_date,
+});
+
 export function DealForm({ deal, stage = 'new', close }: Props) {
   const today = useToday();
   const { data: organizations = [] } = useOrganizations();
   const { data: contacts = [] } = useContacts();
 
   const { start, values, change, field, dialog } = useForm({
-    start: {
-      name: deal?.name ?? '',
-      organization_id: deal?.organization.id ?? null,
-      contact_id: deal?.contact?.id ?? null,
-      stage: deal?.stage ?? stage,
-      value: deal?.value ?? null,
-      probability: deal?.probability ?? (USUAL_PROBABILITY[stage] as number | null),
-      close_date: deal?.close_date ?? (isOpen(stage) ? null : today),
-    },
+    start: deal ? valuesOf(deal) : blank(stage, today),
     check: (typed) => ({
       name: checkName(typed.name),
       organization_id: checkChoice(typed.organization_id, 'Choose an organization.'),
@@ -75,7 +94,7 @@ export function DealForm({ deal, stage = 'new', close }: Props) {
       onClose={close}
       {...dialog}
     >
-      <TextField label="Name" isRequired autoFocus {...field('name')} />
+      <TextField label="Name" isRequired {...field('name')} />
       <Picker label="Organization" isRequired choices={organizations} {...field('organization_id')} />
       <Picker
         label="Main contact"
@@ -97,7 +116,10 @@ export function DealForm({ deal, stage = 'new', close }: Props) {
           isRequired
           format="percent"
           isDisabled={isClosed}
-          hint={isClosed && `Always ${USUAL_PROBABILITY[values.stage]}% for a ${STAGE_NAMES[values.stage].toLowerCase()} deal`}
+          hint={
+            isClosed &&
+            `Always ${USUAL_PROBABILITY[values.stage]}% for a ${STAGE_NAMES[values.stage].toLowerCase()} deal`
+          }
           {...field('probability')}
         />
         <DateField label="Close date" isRequired {...field('close_date')} />

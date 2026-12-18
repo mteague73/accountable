@@ -6,7 +6,7 @@ from sqlalchemy import Connection, delete, func, insert, select, update
 
 from accountable import rules, timeline
 from accountable.database import read, write
-from accountable.routes.common import Invalid, Now, Refused, check_links, count, find, only_one
+from accountable.routes.common import Invalid, Now, Refused, add, check_links, count, find, only_one
 from accountable.schemas import DealChange, Move, NewDeal
 from accountable.tables import activities, contacts, deals, organizations, stage_changes
 
@@ -94,8 +94,8 @@ def add_deal(new: NewDeal, now: Now):
             values["probability"] = rules.USUAL_PROBABILITY[new.stage]
         _check(values, now)
         check_links(conn, values, organization_id=organizations, contact_id=contacts)
-        added = conn.execute(insert(deals).values(created_at=now, position=_top_of(conn, new.stage), **values))
-        return deal_record(conn, added.inserted_primary_key.id)
+        place = {"created_at": now, "position": _top_of(conn, new.stage)}
+        return deal_record(conn, add(conn, deals, {**values, **place}))
 
 
 @router.get("/{deal_id}")
@@ -111,7 +111,7 @@ def edit_deal(deal_id: int, change: DealChange, now: Now):
         given = change.given()
         automatic = rules.change_stage(before, given.get("stage", before["stage"]), now.date())
         # What was typed wins over what the new stage brings.
-        changes = {**automatic, **given}
+        changes: dict[str, Any] = {**automatic, **given}
         _check({**before, **changes}, now)
         check_links(conn, given, organization_id=organizations, contact_id=contacts)
         if automatic:

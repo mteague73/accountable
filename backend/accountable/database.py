@@ -2,7 +2,7 @@
 
 import sqlite3
 import threading
-from collections.abc import Iterator
+from collections.abc import Generator
 from contextlib import contextmanager
 from functools import cache
 from pathlib import Path
@@ -35,13 +35,13 @@ engine_for = cache(open_database)
 
 
 @contextmanager
-def read() -> Iterator[Connection]:
+def read() -> Generator[Connection]:
     with engine_for(database_path()).connect() as conn:
         yield conn
 
 
 @contextmanager
-def write() -> Iterator[Connection]:
+def write() -> Generator[Connection]:
     """Saves everything done inside it when it ends, or nothing at all if something goes wrong.
 
     Changes wait for each other. Without that, two at once can fail with "database is locked".

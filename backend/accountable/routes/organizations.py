@@ -1,11 +1,11 @@
 from typing import Any
 
 from fastapi import APIRouter
-from sqlalchemy import Connection, delete, func, insert, select, update
+from sqlalchemy import Connection, delete, func, select, update
 
 from accountable import timeline
 from accountable.database import read, write
-from accountable.routes.common import Now, Refused, count, find, only_one
+from accountable.routes.common import Now, Refused, add, count, find, only_one
 from accountable.routes.contacts import contact_records
 from accountable.routes.deals import deal_records
 from accountable.rules import OPEN_STAGES
@@ -56,8 +56,7 @@ def list_organizations():
 @router.post("", status_code=201)
 def add_organization(new: NewOrganization, now: Now):
     with write() as conn:
-        added = conn.execute(insert(organizations).values(created_at=now, **new.model_dump()))
-        return organization_record(conn, added.inserted_primary_key.id)
+        return organization_record(conn, add(conn, organizations, {**new.model_dump(), "created_at": now}))
 
 
 @router.get("/{organization_id}")

@@ -55,7 +55,9 @@ def test_sensible_websites_are_accepted_as_typed(api, website):
     assert (reply.status_code, reply.json()["website"]) == (201, website)
 
 
-@pytest.mark.parametrize("website", ["acme", "acme .com", "javascript:alert(1)", "ftp://acme.com", "a@acme.com", "acme..com"])
+@pytest.mark.parametrize(
+    "website", ["acme", "acme .com", "javascript:alert(1)", "ftp://acme.com", "a@acme.com", "acme..com"]
+)
 def test_other_websites_are_refused(api, website):
     reply = api.post("/organizations", json={"name": "Acme", "website": website})
     assert (reply.status_code, reply.json()) == (422, {"errors": {"website": "Enter a web address like acme.com."}})

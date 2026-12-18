@@ -1,5 +1,5 @@
 import { test as base, expect } from '@playwright/test';
-import { App } from './app';
+import { App, type Ports } from './app';
 
 type TestFixtures = {
   /** Names browser errors that a test causes on purpose. Any others fail the test. */
@@ -9,11 +9,16 @@ type TestFixtures = {
 
 let fileWithSampleData: string | undefined;
 
-export const test = base.extend<TestFixtures, { app: App }>({
+export const test = base.extend<TestFixtures, { firstPorts: Ports; app: App }>({
+  /** The first worker's. Each of the others uses the next ones up. */
+  firstPorts: [
+    { web: 5210, api: 8110 },
+    { scope: 'worker', option: true },
+  ],
+
   app: [
-    // Playwright reads the first argument's names, so it has to be written this way.
-    async ({}, use, workerInfo) => {
-      const app = new App(workerInfo.parallelIndex);
+    async ({ firstPorts: { web, api } }, use, { parallelIndex }) => {
+      const app = new App({ web: web + parallelIndex, api: api + parallelIndex });
       await app.start();
       await use(app);
       await app.stop();

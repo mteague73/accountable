@@ -1,10 +1,11 @@
 from datetime import datetime
 
 import pytest
-from sqlalchemy import delete, func, insert, select, update
+from sqlalchemy import delete, func, select, update
 
 from accountable import reset, sample_data
 from accountable.database import open_database, read, write
+from accountable.routes.common import add
 from accountable.tables import activities, contacts, deals, metadata, organizations
 
 NOW = datetime(2026, 12, 15, 16, 30, 5)
@@ -144,8 +145,7 @@ def test_it_works_while_the_app_has_the_database_open(with_a_change):
 def test_records_added_after_a_reset_get_new_numbers(with_a_change):
     reset.reset(with_a_change, NOW, yes)
     with write() as conn:
-        added = conn.execute(insert(organizations).values(name="New", created_at=NOW.astimezone()))
-        assert added.inserted_primary_key.id == 16
+        assert add(conn, organizations, {"name": "New", "created_at": NOW.astimezone()}) == 16
 
 
 def test_with_no_database_it_makes_one_without_asking(database):

@@ -7,7 +7,10 @@ async function tabTo(page: Page, name: string, key = 'Tab') {
   for (let presses = 0; presses < 300; presses++) {
     await page.keyboard.press(key);
     const focused = page.locator(':focus');
-    if ((await focused.count()) && (await focused.evaluate((element) => accessibleName(element as HTMLElement))) === name)
+    if (
+      (await focused.count()) &&
+      (await focused.evaluate((element) => accessibleName(element as HTMLElement))) === name
+    )
       return;
   }
   throw new Error(`The keyboard never reached "${name}"`);

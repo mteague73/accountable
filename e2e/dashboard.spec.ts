@@ -3,16 +3,19 @@ import { expect, test } from './fixtures';
 import { day, fill, press, typeDate } from './steps';
 
 const figure = (page: Page, name: string) =>
-  page.getByRole('main').locator('dl > div, dl').filter({ has: page.getByText(name, { exact: true }) }).last();
+  page
+    .getByRole('main')
+    .locator('dl > div, dl')
+    .filter({ has: page.getByText(name, { exact: true }) })
+    .last();
 
 /** The figures in a chart's text table, by their row's name. */
 async function table(page: Page, name: string): Promise<Record<string, string[]>> {
   const rows = await page.getByRole('table', { name }).getByRole('row').all();
   const entries = await Promise.all(
-    rows.slice(1).map(async (row) => [
-      await row.getByRole('rowheader').innerText(),
-      await row.getByRole('cell').allInnerTexts(),
-    ]),
+    rows
+      .slice(1)
+      .map(async (row) => [await row.getByRole('rowheader').innerText(), await row.getByRole('cell').allInnerTexts()]),
   );
   return Object.fromEntries(entries);
 }

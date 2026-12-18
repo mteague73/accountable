@@ -1,8 +1,8 @@
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { markInstalled, missingTools, outOfDate, pythonPath } from './setup.mjs';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { markInstalled, missingTools, outOfDate, Problem, pythonPath, start } from './setup.mjs';
 
 describe('missingTools', () => {
   it('finds nothing wrong with Node.js 24 or later and uv', () => {
@@ -77,4 +77,25 @@ it('finds Python inside the project on each system', () => {
   expect(pythonPath('/app', 'win32')).toMatch(/Scripts.python\.exe$/);
   expect(pythonPath('/app', 'darwin')).toMatch(/bin.python$/);
   expect(pythonPath('/app', 'linux')).toMatch(/bin.python$/);
+});
+
+describe('start', () => {
+  afterEach(() => {
+    vi.restoreAllMocks();
+    process.exitCode = undefined;
+  });
+
+  it('shows a problem in plain words, without a stack trace, and fails', async () => {
+    const shown = vi.spyOn(console, 'error').mockImplementation(() => {});
+    await start(() => {
+      throw new Problem('The ports are in use.');
+    });
+    expect(shown.mock.calls).toEqual([['\nThe ports are in use.\n']]);
+    expect(process.exitCode).toBe(1);
+  });
+
+  it('lets any other error through, so it can be found', async () => {
+    const bug = new TypeError('x is undefined');
+    await expect(start(() => Promise.reject(bug))).rejects.toBe(bug);
+  });
 });

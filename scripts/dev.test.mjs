@@ -1,6 +1,7 @@
+import http from 'node:http';
 import net from 'node:net';
 import { afterEach, describe, expect, it } from 'vitest';
-import { checkPorts, portInUse, ports } from './dev.mjs';
+import { checkPorts, portInUse, ports, waitFor, warmUp } from './dev.mjs';
 
 const servers = [];
 
@@ -9,6 +10,14 @@ function listen(host = '127.0.0.1') {
     const server = net.createServer().listen(0, host, () => resolve(server.address().port));
     servers.push(server);
   });
+}
+
+/** Starts a website that answers each address with what's given, and returns where it is. */
+async function website(answer) {
+  const server = http.createServer((request, reply) => answer(request.url, reply));
+  servers.push(server);
+  await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
+  return `http://127.0.0.1:${server.address().port}`;
 }
 
 /** A port that was free a moment ago. */
@@ -46,5 +55,40 @@ describe('checkPorts', () => {
   it('names both when both are', async () => {
     const [api, web] = [await listen(), await listen()];
     await expect(checkPorts({ api, web })).rejects.toThrow(`Ports ${web} and ${api} are already in use`);
+  });
+});
+
+describe('waitFor', () => {
+  it('keeps trying until the address answers properly', async () => {
+    const statuses = [500, 503, 200];
+    const site = await website((_path, reply) => reply.writeHead(statuses.shift()).end());
+    expect(await waitFor(site, () => true)).toBe(true);
+    expect(statuses).toEqual([]);
+  });
+
+  it('gives up when the app has stopped', async () => {
+    const nothingThere = `http://127.0.0.1:${await freePort()}`;
+    let tries = 0;
+    expect(await waitFor(nothingThere, () => ++tries < 3)).toBe(false);
+  });
+});
+
+describe('warmUp', () => {
+  it('asks for the page and everything it loads, once each', async () => {
+    const pages = {
+      '/': ['text/html', '<script type="module" src="/main.js"></script>'],
+      '/main.js': ['text/javascript', 'import "/a.js"; import { b } from "/b.js";'],
+      '/a.js': ['text/javascript', 'export { b } from "/b.js"; import "/icon.svg";'],
+      '/b.js': ['text/javascript', 'export const b = 1;'],
+      '/icon.svg': ['image/svg+xml', '<image src="/not-a-page.js" />'],
+    };
+    const asked = [];
+    const site = await website((path, reply) => {
+      asked.push(path);
+      const [type, text] = pages[path];
+      reply.writeHead(200, { 'Content-Type': type }).end(text);
+    });
+    await warmUp(site);
+    expect(asked.sort()).toEqual(Object.keys(pages).sort());
   });
 });
