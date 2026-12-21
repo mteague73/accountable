@@ -19,7 +19,7 @@
 
 - **`npm test` checked:** on Dec 18, 2026 it ran the type checks, pytest, Vitest and Playwright, and all passed. With one failing test added to each of the three, it reported all three as failed and exited with an error. A test left marked `.only` now fails the run as well, so no test is quietly left out. `AGENTS.md` says to run it before calling work done.
 - **Matched to the mockup again:** on Dec 18, 2026, the app and `docs/mockups/chosen.html` were measured side by side with Playwright, in the same Chrome at 1440 by 900. These now line up to within a pixel: the follow-up and recent activity rows, the even spacing of the rows in "Open pipeline by stage", the month and dollar labels and the two amounts on the Revenue won chart, the month labels on Deals won, the funnel's steps and labels, and the height of the pipeline cards. Where links wrap onto a second line in Follow-ups or Recent activity, they're 24 pixels apart, which is more than the mockup shows, because WCAG 2.2 asks for that and the spec wins. The screenshots are in `.playwright-mcp/compare/`, which git ignores.
-- **Bugs from the review fixed:** on Dec 18, 2026, the branch was reviewed against `main` with `docs/review.md`. Each bug in the app now has a test that failed before its fix:
+- **Bugs from the review fixed:** on Dec 18, 2026, the branch was reviewed against `main` with `docs/REVIEW.md`. Each bug in the app now has a test that failed before its fix:
   - Choosing another stage in the deal form and then going back no longer clears the rest of the form, and a typed close date comes back after trying Won or Lost.
   - A dialog that was left by following a link, or by going Back, no longer opens again by itself.
   - The Edit button in a "Moved to Won" or "Moved to Lost" message opens the deal as it is now, not as it was when the message appeared.
@@ -33,8 +33,8 @@
   - Going Back closes an open dialog even when it only leads to another search of the same table. "Discard changes" used to leave the form open there.
   - An Undo on a follow-up that can't be saved says so, even after leaving the dashboard.
   - `.mcp.json` names an exact version of the Playwright MCP server, 0.0.88, and no longer takes whichever is newest.
-- **Docs ready for future changes:** on Dec 18, 2026, `docs/spec.md` was rewritten to describe the whole product as it stands, checked against the code, and it's now the authority instead of the intent. Each change has a folder, `docs/changes/<branch name>/`, with its `intent.md` and `plan.md`, and the MVP's are in `docs/changes/mvp/`. `AGENTS.md` and `docs/review.md` match. No code changed.
-- **Coding standards linked:** on Dec 18, 2026, `AGENTS.md` points to `docs/STANDARDS.md`, and `docs/review.md` has a pass that checks each change against it. No code changed.
+- **Docs ready for future changes:** on Dec 18, 2026, `docs/spec.md` was rewritten to describe the whole product as it stands, checked against the code, and it's now the authority instead of the intent. Each change has a folder, `docs/changes/<branch name>/`, with its `intent.md` and `plan.md`, and the MVP's are in `docs/changes/mvp/`. `AGENTS.md` and `docs/REVIEW.md` match. No code changed.
+- **Coding standards linked:** on Dec 18, 2026, `AGENTS.md` points to `docs/STANDARDS.md`, and `docs/REVIEW.md` has a pass that checks each change against it. No code changed.
 - **`npm run check` added:** on Dec 18, 2026, with `npm run check:quick` and `npm run format`. `AGENTS.md` says what each one runs, and `docs/TECH_STACK.md` which tools. The full check passes from a clean install in about 3.5 minutes, with 244 backend, 358 frontend and script, and 73 end-to-end tests. With a badly written file added, it reported the failures and exited with an error.
   - **Coverage:** 97% of the backend, and 94% of the frontend and scripts, up from 49%. `npm test` now fails under 80%. The scripts on their own are at 65%, because starting the app and installing packages are only covered by the end-to-end tests.
   - **What the checks found** is fixed, with no rule turned off or loosened. Dialogs now choose where the keyboard starts themselves, in `frontend/src/ui/Dialog.tsx`. The dashboard's Follow-ups and Recent activity lists are no longer Tab stops of their own, because everything in them is, and that scrolls them.
@@ -44,6 +44,7 @@
   - **When Claude Code finishes a turn,** tried with Claude Code in that copy, with a type error in it. It was sent back once, then could stop with the error still there. When it was allowed to, it fixed the error. The hook takes about 45 seconds, even after a turn that changed nothing.
   - **Edits to `.env`,** tried in Claude Code with its edit, write, Bash and PowerShell tools. All were refused. A script that writes to `.env` without its name in the command isn't caught.
 - **CI added:** on Dec 21, 2026, in `.github/workflows/ci.yml`. At each push to any branch, GitHub looks for secrets in git's history, then runs `npm run check` on Linux. If that fails, the Playwright report is kept with the run. It hasn't run on GitHub yet: the first push will be its first run, and the first time the app runs on Linux.
+- **Improvement step added:** on Dec 21, 2026, in `docs/IMPROVE.md`. `AGENTS.md` says to follow it at Deploy, after the review fixes and before the merge. It hasn't been used on a change yet. No code changed.
 
 ### Checked by hand on Dec 16, 2026
 
