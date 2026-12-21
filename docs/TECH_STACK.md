@@ -42,4 +42,6 @@ Three hooks find problems sooner:
 
 `.claude/settings.json` says when the last two run, and `scripts/agent-hooks.mjs` has what they decide.
 
+GitHub Actions runs `.github/workflows/ci.yml` at each push to any branch: gitleaks on git's history, then `npm run check` with the runner's own Google Chrome. It uses no secrets. It names gitleaks' version and checksum, so change both together. `astral-sh/setup-uv` has no major version tags, so it needs its full version.
+
 There are two versions of TypeScript in `package.json`. `typescript7` is the compiler that checks the types. `typescript` is version 6, which only ESLint uses, because `typescript-eslint` doesn't work with version 7 yet. The `overrides` entry is there because `eslint-plugin-jsx-a11y` works with ESLint 10 but doesn't say so yet. Remove each one once it's no longer needed.

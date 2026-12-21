@@ -43,6 +43,7 @@
   - **At each commit,** tried in a fresh copy of the project, from Git Bash and PowerShell. Badly formatted files were committed formatted, and a file's unstaged lines were left alone. Commits with a lint error, a type error or a fake key were refused, and so were commits without gitleaks or the npm packages installed. It takes up to 3 seconds.
   - **When Claude Code finishes a turn,** tried with Claude Code in that copy, with a type error in it. It was sent back once, then could stop with the error still there. When it was allowed to, it fixed the error. The hook takes about 45 seconds, even after a turn that changed nothing.
   - **Edits to `.env`,** tried in Claude Code with its edit, write, Bash and PowerShell tools. All were refused. A script that writes to `.env` without its name in the command isn't caught.
+- **CI added:** on Dec 21, 2026, in `.github/workflows/ci.yml`. At each push to any branch, GitHub looks for secrets in git's history, then runs `npm run check` on Linux. If that fails, the Playwright report is kept with the run. It hasn't run on GitHub yet: the first push will be its first run, and the first time the app runs on Linux.
 
 ### Checked by hand on Dec 16, 2026
 
@@ -67,6 +68,7 @@
 
 ## Next
 
+- Push, and see that CI passes on GitHub.
 - Do the checks above that are left.
 
 ## How to run
