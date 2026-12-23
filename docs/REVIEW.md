@@ -6,7 +6,7 @@ Every change is reviewed against this policy before it merges. The reviewer repo
 
 Make a separate pass over every change for each of these:
 
-- **Bugs:** the code does what it's meant to, including when something goes wrong.
+- **Bugs:** the code does what it's meant to, including when something goes wrong. If the change touches a form or a field, try to lose or alter what was typed: leave it half filled in, type a format it doesn't expect, change a choice and change it back, go Back, and open another form from a message. Every review of the MVP found a bug like this.
 - **Security:** no secrets or personal data are exposed, and nobody can do what they shouldn't.
 - **Matches spec.md and plan.md:** the change does what those documents say, with nothing missing and nothing extra.
 - **Described in spec.md:** flag any code that `docs/spec.md` doesn't describe.

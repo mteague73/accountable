@@ -43,15 +43,18 @@
   - **At each commit,** tried in a fresh copy of the project, from Git Bash and PowerShell. Badly formatted files were committed formatted, and a file's unstaged lines were left alone. Commits with a lint error, a type error or a fake key were refused, and so were commits without gitleaks or the npm packages installed. It takes up to 3 seconds.
   - **When Claude Code finishes a turn,** tried with Claude Code in that copy, with a type error in it. It was sent back once, then could stop with the error still there. When it was allowed to, it fixed the error. The hook takes about 45 seconds, even after a turn that changed nothing.
   - **Edits to `.env`,** tried in Claude Code with its edit, write, Bash and PowerShell tools. All were refused. A script that writes to `.env` without its name in the command isn't caught.
-- **CI added:** on Dec 21, 2026, in `.github/workflows/ci.yml`. At each push to any branch, GitHub looks for secrets in git's history, then runs `npm run check` on Linux. If that fails, the Playwright report is kept with the run. It hasn't run on GitHub yet: the first push will be its first run, and the first time the app runs on Linux.
-- **Improvement step added:** on Dec 21, 2026, in `docs/IMPROVE.md`. `AGENTS.md` says to follow it at Deploy, after the review fixes and before the merge. It hasn't been used on a change yet. No code changed.
-- **Dark mode, the spec:** on Dec 23, 2026, `docs/spec.md` was updated from `docs/changes/dark-mode/intent.md` to describe the product with dark mode, including its colors, whose contrast was worked out from the WCAG formula. Dark mode isn't built yet, so on this branch the spec is ahead of the code.
+- **CI added:** on Dec 21, 2026, in `.github/workflows/ci.yml`. At each push to any branch, GitHub looks for secrets in git's history, then runs `npm run check` on Linux. If that fails, the Playwright report is kept with the run. The `harness` and `main` branches have been pushed since, but nobody has noted here whether their runs passed.
+- **Improvement step added:** on Dec 21, 2026, in `docs/IMPROVE.md`. `AGENTS.md` says to follow it at Deploy, after the review fixes and before the merge. No code changed.
+- **Dark mode, the spec:** on Dec 23, 2026, `docs/spec.md` was updated from `docs/changes/dark-mode/intent.md` to describe the product with dark mode, including its colors, whose contrast was worked out from the WCAG formula.
 - **Dark mode, the plan:** on Dec 23, 2026, `docs/changes/dark-mode/plan.md` was written, with the files, five phases of work, the risks and the tests. No code changed.
-- **Dark mode, phase 1:** on Dec 23, 2026. `frontend/index.html` loads the styles itself and sets the saved mode before anything shows, so a page opens in the right mode with no flash. The test for that fails with the styles loaded the old way. Only the page color has a dark value so far, and there's no button yet.
+- **Dark mode, phase 1:** on Dec 23, 2026. `frontend/index.html` loads the styles itself and sets the saved mode before anything shows, so a page opens in the right mode with no flash. The test for that fails with the styles loaded the old way.
 - **Dark mode, phases 2 to 5:** on Dec 23, 2026. Dark mode is built, with its button at the bottom of the menu, and `docs/spec.md` describes it. Every check in `npm run check` passes, with 96 end-to-end tests. It was run as that one command.
   - **Light mode is unchanged** apart from the button. 46 screenshots of the screens, forms, lists, calendar, questions and messages were compared pixel by pixel with ones taken before the colors were split. What's left is differences in the smoothing of edges, too faint to see. The "Can't reach Accountable" screen wasn't compared, because its first screenshot was blank.
   - **Dark mode by eye,** in Chrome at 1440 by 900 and 1280 by 720, and in Edge. The choice is still there after closing and reopening both browsers.
   - **Screenshots** of the dashboard and pipeline in both modes are in `docs/changes/dark-mode/`.
+- **Improvement step used for the first time:** on Dec 23, 2026, on dark mode, before its review. No code changed.
+  - `docs/REVIEW.md` now asks reviewers to try to lose what was typed, `AGENTS.md` asks for lines in this file that are no longer true to be corrected, and `docs/IMPROVE.md` keeps a list of mistakes seen once.
+  - Lines in this file that were out of date, about CI and dark mode, were corrected.
 
 ### Checked by hand on Dec 16, 2026
 
@@ -77,8 +80,8 @@
 
 ## Next
 
-- Dark mode: review it, then follow `docs/IMPROVE.md` before the merge.
-- Push, and see that CI passes on GitHub.
+- Dark mode: review it with `docs/REVIEW.md` and fix what it finds. Then follow `docs/IMPROVE.md` again for those findings, before the merge.
+- See whether CI passed on GitHub for `main`, then push `dark-mode` and check its run too.
 - Do the checks above that are left.
 
 ## How to run
