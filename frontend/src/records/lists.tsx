@@ -42,7 +42,7 @@ export function DealList({ deals, withOrganization = false }: { deals: Deal[]; w
             </span>
             <span className="flex items-center justify-end gap-2">
               {isLate(deal, today) && <AlertTag>Late</AlertTag>}
-              <span className={`num text-small ${isLate(deal, today) ? 'text-alert' : 'text-muted'}`}>
+              <span className={`num text-small ${isLate(deal, today) ? 'text-error' : 'text-muted'}`}>
                 {formatDate(deal.close_date)}
               </span>
             </span>

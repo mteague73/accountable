@@ -93,7 +93,7 @@ function DateControl({
       isRequired={isRequired}
     >
       <FieldLabel isRequired={isRequired}>{label}</FieldLabel>
-      <Group className={`${INPUT} flex items-center pr-1 data-invalid:border-alert`}>
+      <Group className={`${INPUT} flex items-center pr-1 data-invalid:border-error`}>
         <DateInput className="num flex min-w-0 flex-1 items-center text-list">
           {(segment) => (
             <>
@@ -103,7 +103,7 @@ function DateControl({
                 className={({ type }) =>
                   type === 'literal'
                     ? 'text-muted'
-                    : 'min-w-6 rounded-[5px] px-0.5 text-center leading-6 tabular-nums outline-none data-focused:bg-ink data-focused:text-white data-placeholder:text-muted data-placeholder:data-focused:text-white'
+                    : 'min-w-6 rounded-[5px] px-0.5 text-center leading-6 tabular-nums outline-none data-focused:bg-ink data-focused:text-on-ink data-placeholder:text-muted data-placeholder:data-focused:text-on-ink'
                 }
               />
               {/* Once for each date, in here because this is where React Aria says what's filled in. */}
@@ -132,7 +132,7 @@ function DateControl({
               {(date) => (
                 <CalendarCell
                   date={date}
-                  className="grid size-9 cursor-pointer place-items-center rounded-lg text-list hover:bg-mist data-outside-month:hidden data-selected:bg-ink data-selected:text-white"
+                  className="grid size-9 cursor-pointer place-items-center rounded-lg text-list hover:bg-hover data-outside-month:hidden data-selected:bg-ink data-selected:text-on-ink"
                 />
               )}
             </CalendarGrid>

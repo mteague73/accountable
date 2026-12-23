@@ -19,11 +19,11 @@ import {
 
 export const FIELD = 'grid min-w-0 content-start gap-1';
 export const INPUT =
-  'h-10 w-full min-w-0 rounded-[10px] border border-edge bg-panel px-3 text-body text-ink placeholder:text-muted invalid:border-alert aria-invalid:border-alert disabled:bg-page disabled:text-muted';
-export const POPOVER = 'min-w-(--trigger-width) rounded-panel bg-panel p-1.5 shadow-[0_8px_30px_rgb(7_59_76/0.25)]';
+  'h-10 w-full min-w-0 rounded-[10px] border border-edge bg-panel px-3 text-body text-ink placeholder:text-muted invalid:border-error aria-invalid:border-error disabled:bg-page disabled:text-muted';
+export const POPOVER = 'min-w-(--trigger-width) rounded-panel bg-raised p-1.5 shadow-popover';
 export const OPTION =
-  'flex cursor-pointer items-baseline gap-3 rounded-lg px-2.5 py-2 text-body outline-none data-focused:bg-mist data-selected:font-semibold';
-export const ICON_BUTTON = 'grid size-8 shrink-0 place-items-center rounded-lg text-ink hover:bg-page';
+  'flex cursor-pointer items-baseline gap-3 rounded-lg px-2.5 py-2 text-body outline-none data-focused:bg-hover data-selected:font-semibold';
+export const ICON_BUTTON = 'grid size-8 shrink-0 place-items-center rounded-lg text-ink hover:bg-hover-soft';
 
 export type FieldProps<Value> = {
   label: string;
@@ -52,7 +52,7 @@ export function FieldLabel({
 }
 
 export const Problem = ({ children }: { children: string | undefined }) => (
-  <FieldError className="text-list text-alert">{children}</FieldError>
+  <FieldError className="text-list text-error">{children}</FieldError>
 );
 
 export function TextField({
@@ -191,7 +191,7 @@ export function CheckField({
       {...(describedAs && { 'aria-label': describedAs })}
       className="group flex w-fit cursor-pointer items-center gap-2 text-list data-disabled:cursor-default data-disabled:text-muted"
     >
-      <span className="grid size-[18px] shrink-0 place-items-center rounded-[5px] border border-edge bg-panel text-ink group-data-focus-visible:outline-2 group-data-focus-visible:outline-offset-2 group-data-focus-visible:outline-ink group-data-selected:border-main group-data-selected:bg-main">
+      <span className="grid size-[18px] shrink-0 place-items-center rounded-[5px] border border-edge bg-panel text-midnight group-data-focus-visible:outline-2 group-data-focus-visible:outline-offset-2 group-data-focus-visible:outline-ink group-data-selected:border-main group-data-selected:bg-main">
         <svg
           width="12"
           height="12"

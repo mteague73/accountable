@@ -256,6 +256,7 @@ These are the same in both modes: the menu, the dashboard's Won panel and its ch
 - **Contrast in dark mode:** the rule is the same, at least 4.5:1 for all text. Sea Mist, the less important text and links reach it on every background in the first table that they're used on. Raspberry measures 5.80:1 on black and 4.51:1 on the page, so it isn't used for text on the two lighter backgrounds.
 - Sea Green, Marigold and Coral are bright enough for small text on black and on the page, so they need no other shade there.
 - Shadows don't show on black, so a card that's pointed at or being dragged turns `#0B3340`, and its late date turns Sea Mist. The "Late" tag stays.
+- "Add deal" in a pipeline column turns 60% black while pointed at, because `#164653` hardly shows on the column colors. In light mode it turns 60% white.
 - Scrollbars and the browser's own controls are dark too.
 
 ### Type

@@ -6,7 +6,6 @@ import { createBrowserRouter } from 'react-router';
 import { RouterProvider } from 'react-router/dom';
 import { makeQueryClient } from './api/queries';
 import { routes } from './routes';
-import './theme.css';
 
 // When Vite stops and starts again, or the computer wakes up, it reloads the page. That would lose a
 // half-filled form, and Vite waits for this listener first, so a promise that never ends prevents it.

@@ -46,6 +46,12 @@
 - **CI added:** on Dec 21, 2026, in `.github/workflows/ci.yml`. At each push to any branch, GitHub looks for secrets in git's history, then runs `npm run check` on Linux. If that fails, the Playwright report is kept with the run. It hasn't run on GitHub yet: the first push will be its first run, and the first time the app runs on Linux.
 - **Improvement step added:** on Dec 21, 2026, in `docs/IMPROVE.md`. `AGENTS.md` says to follow it at Deploy, after the review fixes and before the merge. It hasn't been used on a change yet. No code changed.
 - **Dark mode, the spec:** on Dec 23, 2026, `docs/spec.md` was updated from `docs/changes/dark-mode/intent.md` to describe the product with dark mode, including its colors, whose contrast was worked out from the WCAG formula. Dark mode isn't built yet, so on this branch the spec is ahead of the code.
+- **Dark mode, the plan:** on Dec 23, 2026, `docs/changes/dark-mode/plan.md` was written, with the files, five phases of work, the risks and the tests. No code changed.
+- **Dark mode, phase 1:** on Dec 23, 2026. `frontend/index.html` loads the styles itself and sets the saved mode before anything shows, so a page opens in the right mode with no flash. The test for that fails with the styles loaded the old way. Only the page color has a dark value so far, and there's no button yet.
+- **Dark mode, phases 2 to 5:** on Dec 23, 2026. Dark mode is built, with its button at the bottom of the menu, and `docs/spec.md` describes it. Every check in `npm run check` passes, with 96 end-to-end tests. They were run in groups side by side, not with that one command.
+  - **Light mode is unchanged** apart from the button. 46 screenshots of the screens, forms, lists, calendar, questions and messages were compared pixel by pixel with ones taken before the colors were split. What's left is differences in the smoothing of edges, too faint to see. The "Can't reach Accountable" screen wasn't compared, because its first screenshot was blank.
+  - **Dark mode by eye,** in Chrome at 1440 by 900 and 1280 by 720, and in Edge. The choice is still there after closing and reopening both browsers.
+  - **Screenshots** of the dashboard and pipeline in both modes are in `docs/changes/dark-mode/`.
 
 ### Checked by hand on Dec 16, 2026
 
@@ -66,11 +72,12 @@
 - ESLint gives one warning, which doesn't fail the check: React's compiler would skip `frontend/src/pipeline/Column.tsx`, because of TanStack Virtual. Accountable doesn't use that compiler, so nothing is affected.
 - A sort column that doesn't exist, typed into a table's address by hand (`/contacts?sort=shoe-size`), leaves the table unsorted instead of using its usual order. The spec doesn't say what should happen.
 - Marigold and Coral are close in color, and some stage colors are pale against white. The brand sets them, so every bar also has its stage name and value beside it.
+- In light mode, the less important text beside a choice in a list, such as a contact's organization, is only 3.94:1 while that choice is pointed at. The spec asks for 4.5:1. It was like that before dark mode, where it passes.
 - `@internationalized/date` 3.12.4 is used for the date fields. It comes with React Aria, and isn't in the plan's list of versions.
 
 ## Next
 
-- Dark mode: agree the spec, then write `docs/changes/dark-mode/plan.md`.
+- Dark mode: review it, then follow `docs/IMPROVE.md` before the merge.
 - Push, and see that CI passes on GitHub.
 - Do the checks above that are left.
 

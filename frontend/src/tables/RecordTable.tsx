@@ -118,7 +118,7 @@ export function RecordTable<Row extends { id: number; name: string }>({
                   <button
                     type="button"
                     onClick={() => onSort({ id: column.id, desc: isSorted && !sort.desc })}
-                    className={`inline-flex items-center gap-1.5 rounded-lg px-2 py-1.5 text-list font-semibold hover:bg-page ${isSorted ? 'text-ink' : 'text-muted'} ${column.isNumber ? 'flex-row-reverse' : ''}`}
+                    className={`inline-flex items-center gap-1.5 rounded-lg px-2 py-1.5 text-list font-semibold hover:bg-hover-soft ${isSorted ? 'text-ink' : 'text-muted'} ${column.isNumber ? 'flex-row-reverse' : ''}`}
                   >
                     {column.heading}
                     <span className={isSorted ? '' : 'invisible'}>

@@ -25,7 +25,7 @@ function Step({ x, y, width, height, payload, isActive }: BarShapeProps) {
       {height > 0 && (
         <path
           d={`M${x},${y + height}V${y + Math.min(5, height)}q0,-5 5,-5h${width - 10}q5,0 5,5V${y + height}Z`}
-          fill={`var(--color-${stage})`}
+          fill={`var(--color-${stage === 'won' ? 'won-shape' : stage})`}
           fillOpacity={isActive ? 0.85 : 1}
         />
       )}

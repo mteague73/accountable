@@ -2,11 +2,11 @@ import type { ReactNode, Ref } from 'react';
 import { Button as AriaButton, type ButtonProps } from 'react-aria-components';
 
 const LOOKS = {
-  main: 'bg-main text-ink hover:bg-main-hover',
-  quiet: 'bg-page text-ink hover:bg-mist',
-  onPage: 'bg-panel text-ink hover:bg-mist',
+  main: 'bg-main text-midnight hover:bg-main-hover',
+  quiet: 'bg-page text-ink hover:bg-hover',
+  onPage: 'bg-panel text-ink hover:bg-hover',
   danger: 'bg-alert text-white hover:bg-alert-hover',
-  plain: 'bg-transparent text-ink hover:bg-mist',
+  plain: 'bg-transparent text-ink hover:bg-hover',
 };
 
 const SIZES = {

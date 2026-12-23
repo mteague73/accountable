@@ -24,6 +24,9 @@ type Props = {
 const quickly = (style: CSSProperties | undefined) =>
   style?.transition && { transition: String(style.transition).replaceAll(/[\d.]+s\b/g, '0.2s') };
 
+const lateColor = (isDragging: boolean) =>
+  isDragging ? 'text-error-raised' : 'text-error group-hover:text-error-raised';
+
 /** A deal on the board. It's a link, so Enter or a click opens it, and Space picks it up. */
 export function Card({ deal, today, provided, snapshot, index, style, ref }: Props) {
   const dragStyle = provided.draggableProps.style;
@@ -37,7 +40,7 @@ export function Card({ deal, today, provided, snapshot, index, style, ref }: Pro
       ref={ref}
       data-index={index}
       style={{ ...dragStyle, ...(snapshot.isDropAnimating && quickly(dragStyle)), ...style }}
-      className={`mb-2 block rounded-xl bg-panel px-2.5 py-3 text-ink hover:no-underline hover:shadow-card min-[1440px]:px-3.5 ${snapshot.isDragging ? 'shadow-card' : ''}`}
+      className={`group mb-2 block rounded-xl px-2.5 py-3 text-ink hover:bg-raised hover:no-underline hover:shadow-card min-[1440px]:px-3.5 ${snapshot.isDragging ? 'bg-raised shadow-card' : 'bg-panel'}`}
     >
       <span className="block text-heading leading-tight font-semibold tracking-[-0.01em] wrap-anywhere">
         {deal.name}
@@ -48,7 +51,7 @@ export function Card({ deal, today, provided, snapshot, index, style, ref }: Pro
         <span className="num text-small">{percent(deal.probability)}</span>
       </span>
       <span className="mt-0.5 flex items-center justify-between gap-1">
-        <span className={`num text-small ${isLate(deal, today) ? 'text-alert' : ''}`}>
+        <span className={`num text-small ${isLate(deal, today) ? lateColor(snapshot.isDragging) : ''}`}>
           {formatDate(deal.close_date)}
         </span>
         {isLate(deal, today) && <AlertTag>Late</AlertTag>}

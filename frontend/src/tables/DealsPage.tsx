@@ -18,7 +18,7 @@ export function CloseDate({ deal, today }: { deal: Deal; today: string }) {
   if (!isLate(deal, today)) return <span className="num text-list">{formatDate(deal.close_date)}</span>;
   return (
     <span className="inline-flex items-center gap-2">
-      <span className="num text-list text-alert">{formatDate(deal.close_date)}</span>
+      <span className="num text-list text-error">{formatDate(deal.close_date)}</span>
       <AlertTag>Late</AlertTag>
     </span>
   );

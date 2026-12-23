@@ -34,7 +34,7 @@ export function StageControl({ deal }: { deal: Deal }) {
           key={stage}
           id={stage}
           className={({ isSelected }) =>
-            `rounded-lg px-2 py-2 text-list font-semibold ${isSelected ? STAGE_FILL[stage] : 'bg-page hover:bg-mist'}`
+            `rounded-lg px-2 py-2 text-list font-semibold ${isSelected ? STAGE_FILL[stage] : 'bg-page hover:bg-hover'}`
           }
         >
           {STAGE_NAMES[stage]}

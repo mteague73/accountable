@@ -34,7 +34,8 @@ export function tell(text: ReactNode, options: Omit<Message, 'text'> = {}): void
   confirmation = isConfirmation ? key : undefined;
 }
 
-const BUTTON = 'shrink-0 rounded-[7px] bg-ink/35 px-2.5 py-[3px] text-small font-semibold text-white hover:bg-ink/60';
+const BUTTON =
+  'shrink-0 rounded-[7px] bg-midnight/35 px-2.5 py-[3px] text-small font-semibold text-white hover:bg-midnight/60';
 
 export function Messages() {
   return (

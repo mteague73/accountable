@@ -81,7 +81,7 @@ function Rows<Row extends { id: number; name: string }>({
           />
           <AriaButton
             aria-label="Clear search"
-            className="absolute top-1 right-1 grid size-8 place-items-center rounded-lg hover:bg-page group-data-empty:hidden"
+            className="absolute top-1 right-1 grid size-8 place-items-center rounded-lg hover:bg-hover-soft group-data-empty:hidden"
           >
             <svg width="12" height="12" viewBox="0 0 12 12" stroke="currentColor" strokeWidth="1.75" aria-hidden="true">
               <path d="m2 2 8 8M10 2l-8 8" strokeLinecap="round" />

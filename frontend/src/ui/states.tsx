@@ -70,7 +70,7 @@ function Problem({ error, onRetry }: { error: unknown; onRetry: () => void }) {
   return (
     <div
       role="alert"
-      className="mb-3 flex items-center justify-between gap-4 rounded-panel bg-panel px-[18px] py-4 text-alert"
+      className="mb-3 flex items-center justify-between gap-4 rounded-panel bg-panel px-[18px] py-4 text-error"
     >
       {messageOf(error)}
       <Button onPress={onRetry}>Try again</Button>

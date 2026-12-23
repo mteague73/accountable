@@ -48,7 +48,7 @@ export const CONTACT_COLUMNS: RecordColumn<Contact>[] = [
 ];
 
 const CHOICE =
-  'rounded-lg px-3 py-1.5 text-list font-medium hover:bg-mist data-selected:bg-ink data-selected:text-white';
+  'rounded-lg px-3 py-1.5 text-list font-medium hover:bg-hover data-selected:bg-ink data-selected:text-on-ink';
 
 function StatusFilter({
   contacts,

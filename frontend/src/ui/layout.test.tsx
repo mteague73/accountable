@@ -52,6 +52,39 @@ describe('the menu', () => {
   });
 });
 
+describe('the light and dark mode button', () => {
+  afterEach(() => {
+    localStorage.clear();
+    delete document.documentElement.dataset.mode;
+  });
+
+  it('names the mode it switches to, and keeps the keyboard', async () => {
+    const { user } = showScreen('/contacts');
+    const button = screen.getByRole('button', { name: 'Switch to dark mode' });
+    expect(button.textContent).toBe('Dark mode');
+
+    await user.click(button);
+    expect(document.documentElement.dataset.mode).toBe('dark');
+    expect(screen.getByRole('button', { name: 'Switch to light mode' })).toBe(button);
+    expect(button.textContent).toBe('Light mode');
+    expect(document.activeElement).toBe(button);
+  });
+
+  it('offers light mode when the page opened in dark mode', () => {
+    document.documentElement.dataset.mode = 'dark';
+    showScreen('/contacts');
+    expect(screen.getByRole('button', { name: 'Switch to light mode' })).toBeTruthy();
+  });
+
+  it('comes after the five sections, and is not one of them', async () => {
+    const { user } = showScreen('/contacts');
+    expect(menu().queryByRole('button')).toBeNull();
+    menu().getByRole('link', { name: 'Pipeline' }).focus();
+    await user.tab();
+    expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Switch to dark mode' }));
+  });
+});
+
 describe('the keyboard', () => {
   it('goes to the new page after following a link that has gone', async () => {
     const { user } = showScreen('/contacts');

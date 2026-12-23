@@ -12,6 +12,15 @@ export function day(fromToday: number) {
   };
 }
 
+export type Mode = 'light' | 'dark';
+
+/** Makes every page open in this mode, as if it had been chosen before. */
+export const saveMode = (page: Page, mode: Mode) =>
+  page.addInitScript((saved) => localStorage.setItem('accountable-mode', saved), mode);
+
+/** The light and dark mode button, named after the mode it switches to. */
+export const modeButton = (page: Page, mode: Mode) => page.getByRole('button', { name: `Switch to ${mode} mode` });
+
 /** The open form. */
 export const form = (page: Page) => page.getByRole('dialog');
 

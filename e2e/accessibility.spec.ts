@@ -1,7 +1,8 @@
 import AxeBuilder from '@axe-core/playwright';
 import type { Page } from '@playwright/test';
 import { expect, test } from './fixtures';
-import { form, message, press, question } from './steps';
+import { card } from './pipeline';
+import { form, message, press, question, row, saveMode } from './steps';
 
 const SCREENS: [name: string, address: string][] = [
   ['Dashboard', '/'],
@@ -85,60 +86,87 @@ for (const [name, address] of SCREENS) {
   });
 }
 
-test('every form meets WCAG AA, with and without problems', async ({ page }) => {
-  await page.setViewportSize({ width: 1280, height: 720 });
-  for (const [address, opener, saver] of [
-    ['/organizations', 'Add organization', 'Add organization'],
-    ['/contacts', 'Add contact', 'Add contact'],
-    ['/deals', 'Add deal', 'Add deal'],
-    ['/contacts/1', 'Log activity', 'Log activity'],
-  ] as const) {
+for (const [name, address] of SCREENS) {
+  test(`${name} meets WCAG AA in dark mode`, async ({ page }) => {
+    await saveMode(page, 'dark');
     await open(page, address);
-    await page.getByRole('button', { name: opener }).first().click();
-    await expect(form(page)).toBeVisible();
     await expectAccessible(page);
-    await press(page, saver);
-    await expect(form(page).locator('[data-invalid]').first()).toBeVisible();
-    await expectAccessible(page);
-    expect(await layoutProblems(page)).toEqual([]);
-  }
-});
+  });
+}
 
-test('lists, calendars, questions and messages meet WCAG AA', async ({ page }) => {
+test('a late card and a table row meet WCAG AA in dark mode while pointed at', async ({ page }) => {
+  await saveMode(page, 'dark');
+  await open(page, '/pipeline');
+  await card(page, 'Cellar monitoring').hover();
+  await expectAccessible(page);
+
   await open(page, '/deals');
-  await page.getByRole('button', { name: 'Add deal' }).click();
-  await form(page).getByRole('combobox', { name: 'Organization' }).fill('e');
-  await expect(page.getByRole('option').first()).toBeVisible();
-  await expectAccessible(page);
-  await page.keyboard.press('Escape');
-
-  await form(page).getByRole('button', { name: 'Stage' }).click();
-  await expect(page.getByRole('option').first()).toBeVisible();
-  await expectAccessible(page);
-  await page.keyboard.press('Escape');
-
-  await form(page).getByRole('group', { name: 'Close date' }).getByRole('button').click();
-  await expect(page.getByRole('grid')).toBeVisible();
-  await expectAccessible(page);
-  await page.keyboard.press('Escape');
-
-  await press(page, 'Cancel');
-  await expect(question(page)).toContainText('Discard your changes?');
-  await expectAccessible(page);
-  await question(page).getByRole('button', { name: 'Discard changes' }).click();
-
-  await page.getByRole('button', { name: 'Delete Order forms' }).click();
-  await expect(question(page)).toContainText("This can't be undone.");
-  await expectAccessible(page);
-  await question(page).getByRole('button', { name: 'Delete deal' }).click();
-  await expect(message(page, 'Deleted Order forms')).toBeVisible();
-  await expectAccessible(page);
-
-  await open(page, '/organizations');
-  await page.getByRole('button', { name: 'Delete Vantor Energy' }).click();
-  await expect(form(page)).toContainText("can't be deleted yet");
+  await row(page, 'Cellar monitoring').hover();
   await expectAccessible(page);
 });
+
+// Each mode deletes its own deal.
+for (const [mode, deal] of [
+  ['light', 'Order forms'],
+  ['dark', 'Laptop rollout'],
+] as const) {
+  test(`every form meets WCAG AA in ${mode} mode, with and without problems`, async ({ page }) => {
+    await saveMode(page, mode);
+    await page.setViewportSize({ width: 1280, height: 720 });
+    for (const [address, opener, saver] of [
+      ['/organizations', 'Add organization', 'Add organization'],
+      ['/contacts', 'Add contact', 'Add contact'],
+      ['/deals', 'Add deal', 'Add deal'],
+      ['/contacts/1', 'Log activity', 'Log activity'],
+    ] as const) {
+      await open(page, address);
+      await page.getByRole('button', { name: opener }).first().click();
+      await expect(form(page)).toBeVisible();
+      await expectAccessible(page);
+      await press(page, saver);
+      await expect(form(page).locator('[data-invalid]').first()).toBeVisible();
+      await expectAccessible(page);
+      expect(await layoutProblems(page)).toEqual([]);
+    }
+  });
+
+  test(`lists, calendars, questions and messages meet WCAG AA in ${mode} mode`, async ({ page }) => {
+    await saveMode(page, mode);
+    await open(page, '/deals');
+    await page.getByRole('button', { name: 'Add deal' }).click();
+    await form(page).getByRole('combobox', { name: 'Organization' }).fill('e');
+    await expect(page.getByRole('option').first()).toBeVisible();
+    await expectAccessible(page);
+    await page.keyboard.press('Escape');
+
+    await form(page).getByRole('button', { name: 'Stage' }).click();
+    await expect(page.getByRole('option').first()).toBeVisible();
+    await expectAccessible(page);
+    await page.keyboard.press('Escape');
+
+    await form(page).getByRole('group', { name: 'Close date' }).getByRole('button').click();
+    await expect(page.getByRole('grid')).toBeVisible();
+    await expectAccessible(page);
+    await page.keyboard.press('Escape');
+
+    await press(page, 'Cancel');
+    await expect(question(page)).toContainText('Discard your changes?');
+    await expectAccessible(page);
+    await question(page).getByRole('button', { name: 'Discard changes' }).click();
+
+    await page.getByRole('button', { name: `Delete ${deal}` }).click();
+    await expect(question(page)).toContainText("This can't be undone.");
+    await expectAccessible(page);
+    await question(page).getByRole('button', { name: 'Delete deal' }).click();
+    await expect(message(page, `Deleted ${deal}`)).toBeVisible();
+    await expectAccessible(page);
+
+    await open(page, '/organizations');
+    await page.getByRole('button', { name: 'Delete Vantor Energy' }).click();
+    await expect(form(page)).toContainText("can't be deleted yet");
+    await expectAccessible(page);
+  });
+}
 
 test('every control on every screen can be reached with Tab, and shows where it is', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 720 });

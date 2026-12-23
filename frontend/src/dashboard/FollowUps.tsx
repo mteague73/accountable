@@ -46,7 +46,7 @@ export function FollowUps({ followUps: { overdue, upcoming } }: Props) {
               {activity.contact && <RecordLink to="contacts" record={activity.contact} />}
               {activity.deal && <RecordLink to="deals" record={activity.deal} />}
             </span>
-            <span className={`num ${isOverdue ? 'text-alert' : 'text-muted'}`}>
+            <span className={`num ${isOverdue ? 'text-error' : 'text-muted'}`}>
               {formatDate(activity.follow_up_date!)}
             </span>
           </div>

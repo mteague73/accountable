@@ -24,7 +24,7 @@ export function tipFor<Item>(describe: (item: Item) => { title: string; rows: Ro
       <div
         role="status"
         aria-live="assertive"
-        className={title && 'rounded-lg bg-panel px-3 py-2 text-ink shadow-card'}
+        className={title && 'rounded-lg bg-raised px-3 py-2 text-ink shadow-card'}
       >
         {title && <p className="text-small text-muted">{title}</p>}
         {rows.map(([name, value]) => (

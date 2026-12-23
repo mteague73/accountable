@@ -39,7 +39,7 @@ function FollowUp({ activity }: { activity: Activity & { follow_up_date: string 
   return (
     <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-list">
       <span>
-        Follow-up <span className={`num ${isOverdue ? 'text-alert' : ''}`}>{formatDate(activity.follow_up_date)}</span>
+        Follow-up <span className={`num ${isOverdue ? 'text-error' : ''}`}>{formatDate(activity.follow_up_date)}</span>
       </span>
       {isOverdue && <AlertTag>Overdue</AlertTag>}
       <CheckField

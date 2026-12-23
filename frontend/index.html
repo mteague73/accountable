@@ -5,6 +5,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" type="image/svg+xml" href="/icon.svg" />
     <title>Accountable</title>
+    <!-- Both run before anything shows, so a page never opens in the wrong mode. -->
+    <script>
+      try {
+        if (localStorage.getItem('accountable-mode') === 'dark') document.documentElement.dataset.mode = 'dark';
+      } catch {
+        // The browser blocks storage, so it stays in light mode.
+      }
+    </script>
+    <link rel="stylesheet" href="/src/theme.css" />
   </head>
   <body>
     <div id="root"></div>

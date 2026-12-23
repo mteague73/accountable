@@ -9,9 +9,14 @@
   --color-*: initial;
   --color-page: #f0f4f5;
   --color-panel: #ffffff;
+  /* Lists, calendars, chart details, and a card that's pointed at or dragged. */
+  --color-raised: #ffffff;
   --color-white: #ffffff;
+  /* Text, and what's behind a selected filter or date. Midnight is for what's the same in both modes. */
   --color-ink: #073b4c;
-  --color-ink-hover: #0e4a5e;
+  --color-on-ink: #ffffff;
+  --color-midnight: #073b4c;
+  --color-midnight-hover: #0e4a5e;
   --color-muted: #4a6b77;
   --color-mist: #cdd8db;
   --color-main: #06d6a0;
@@ -20,7 +25,14 @@
   --color-info: #0f7799;
   --color-alert: #d91342;
   --color-alert-hover: #b80f37;
+  /* Alert is behind white text. Error is the text itself. */
+  --color-error: #d91342;
+  --color-error-raised: #d91342;
+  --color-hover: #cdd8db;
+  --color-hover-soft: #f0f4f5;
   --color-edge: #6f868f;
+  --color-list-scrollbar: #a9bac0;
+  --color-column-scrollbar: rgb(7 59 76 / 0.35);
 
   /* The six stages. The plain name is for shapes, and -fill is for behind text. */
   --color-new: #06d6a0;
@@ -29,9 +41,11 @@
   --color-negotiation: #118ab2;
   --color-negotiation-fill: #0f7799;
   --color-won: #073b4c;
+  /* Won in the sales funnel. */
+  --color-won-shape: #073b4c;
   --color-lost: #cdd8db;
 
-  /* A pale tint of each, behind the pipeline's cards. */
+  /* A pale tint of each, or a deep shade in dark mode, behind the pipeline's cards. */
   --color-new-tint: #bef4e6;
   --color-qualified-tint: #ffefcf;
   --color-proposal-tint: #fde1d9;
@@ -68,6 +82,39 @@
 
   --radius-panel: 14px;
   --shadow-card: 0 5px 16px rgb(7 59 76 / 0.2);
+  --shadow-popover: 0 8px 30px rgb(7 59 76 / 0.25);
+}
+
+/* Dark mode's values for the names above. `index.html` and the button in the menu set the mode. */
+[data-mode='dark'] {
+  color-scheme: dark;
+
+  --color-page: #04232e;
+  --color-panel: #000000;
+  --color-raised: #0b3340;
+  --color-ink: #cdd8db;
+  --color-on-ink: #073b4c;
+  --color-muted: #a3b7be;
+  --color-link: #4fb9dc;
+  --color-error: #ef476f;
+  --color-error-raised: #cdd8db;
+  --color-hover: #164653;
+  --color-hover-soft: #164653;
+  --color-list-scrollbar: rgb(205 216 219 / 0.35);
+  --color-column-scrollbar: rgb(205 216 219 / 0.35);
+
+  --color-won-shape: #8fb3c1;
+
+  --color-new-tint: #07463a;
+  --color-qualified-tint: #4a3a17;
+  --color-proposal-tint: #4f2d24;
+  --color-negotiation-tint: #0b4a63;
+  --color-won-tint: #062f3d;
+  --color-lost-tint: #2c383c;
+
+  --color-green-text: #06d6a0;
+  --color-marigold-text: #ffc145;
+  --color-coral-text: #f78c6b;
 }
 
 @layer base {
@@ -130,14 +177,14 @@
     padding: 0 4px;
     scrollbar-gutter: stable;
     scrollbar-width: thin;
-    scrollbar-color: #a9bac0 transparent;
+    scrollbar-color: var(--color-list-scrollbar) transparent;
   }
 
   /* A pipeline column's scrolling part. The scrollbar's space is always kept, so the cards are as wide
      with one as without. */
   .cards {
     scrollbar-width: thin;
-    scrollbar-color: rgb(7 59 76 / 0.35) transparent;
+    scrollbar-color: var(--color-column-scrollbar) transparent;
     scrollbar-gutter: stable;
   }
 }

@@ -11,18 +11,18 @@ export const AlertTag = ({ children }: { children: ReactNode }) => (
 
 /** A stage's color behind its name, with text that can be read on it. */
 export const STAGE_FILL: Record<Stage, string> = {
-  new: 'bg-new text-ink',
-  qualified: 'bg-qualified text-ink',
-  proposal: 'bg-proposal text-ink',
+  new: 'bg-new text-midnight',
+  qualified: 'bg-qualified text-midnight',
+  proposal: 'bg-proposal text-midnight',
   negotiation: 'bg-negotiation-fill text-white',
   won: 'bg-won text-lost',
-  lost: 'bg-lost text-ink',
+  lost: 'bg-lost text-midnight',
 };
 
 const STATUS_FILL: Record<Status, string> = {
-  lead: 'bg-new text-ink',
-  qualified: 'bg-qualified text-ink',
-  customer: 'bg-proposal text-ink',
+  lead: 'bg-new text-midnight',
+  qualified: 'bg-qualified text-midnight',
+  customer: 'bg-proposal text-midnight',
 };
 
 export const StageTag = ({ stage }: { stage: Stage }) => (

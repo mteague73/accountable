@@ -89,7 +89,7 @@ export function DialogFrame({ title, onClose, role = 'dialog', width = 'w-[600px
     <ModalOverlay
       isOpen
       onOpenChange={(isOpen) => !isOpen && onClose()}
-      className="fixed inset-0 z-20 flex items-start justify-center overflow-y-auto bg-ink/45 px-6 py-[7vh]"
+      className="fixed inset-0 z-20 flex items-start justify-center overflow-y-auto bg-midnight/45 px-6 py-[7vh]"
     >
       <Modal className={`${width} max-w-full rounded-panel bg-panel p-6`}>
         <AriaDialog role={role} className="grid gap-5 outline-none">
@@ -115,7 +115,7 @@ export const DialogButtons = ({ children }: { children: ReactNode }) => (
 );
 
 export const SaveProblem = ({ error }: { error: unknown }) => (
-  <p role="alert" className="text-alert">
+  <p role="alert" className="text-error">
     {messageOf(error)}
   </p>
 );
