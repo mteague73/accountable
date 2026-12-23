@@ -61,6 +61,14 @@ Moving a card within its own column changes only its place. Adding a deal, at an
 
 A menu on every screen links to the five sections, with the current one marked. The address changes with the page, so the browser's Back button and bookmarks work.
 
+**Light and dark mode:** at the bottom of the menu, below the five sections and set apart from them, a button switches between the two.
+
+- It has an icon with a short label, "Dark mode" or "Light mode", naming the mode it switches to.
+- Accountable starts in light mode, whatever the device's own setting is.
+- The whole screen changes at once, including charts and any open messages. Nothing reloads, and the page, its search and its scroll position stay as they were.
+- The choice is remembered in the browser, after a refresh and after a restart. Chrome and Edge each remember their own. It isn't part of the data, so putting the sample data back doesn't change it.
+- A page opens in the chosen mode straight away, with no flash of the other one.
+
 ### Dashboard (`/`)
 
 The landing page: how sales are going at a glance.
@@ -188,7 +196,9 @@ Messages appear at the bottom of the window, at most three at once, each with a 
 
 ## Look
 
-### Color
+There are two modes, light and dark. They differ only in color: the layout, type and wording are the same in both.
+
+### Color in light mode
 
 | Use | Background | Text |
 |---|---|---|
@@ -213,13 +223,40 @@ Messages appear at the bottom of the window, at most three at once, each with a 
 | Won | Midnight `#073B4C` | Sea Mist `#CDD8DB` |
 | Lost | Sea Mist `#CDD8DB` | Midnight |
 
-- **Contrast:** every text pairing above measures at least 4.5:1, which is WCAG AA, on white and on the page background. White measures only 3.96:1 on the brand's Cerulean and 3.62:1 on its Raspberry, so the darker shades are used wherever there's text. The exact brand colors stay for larger shapes, such as chart bars.
-- If Sea Green, Marigold or Coral is needed for small text, use `#037D5D`, `#966400` or `#CB380B`.
+- **Contrast in light mode:** every text pairing above measures at least 4.5:1, which is WCAG AA, on white and on the page background. White measures only 3.96:1 on the brand's Cerulean and 3.62:1 on its Raspberry, so the darker shades are used wherever there's text. The exact brand colors stay for larger shapes, such as chart bars.
+- If Sea Green, Marigold or Coral is needed for small text in light mode, use `#037D5D`, `#966400` or `#CB380B`.
 - The four open stages take the brand's order of colors. Raspberry isn't a stage color, because it's kept for late, overdue, errors and deleting.
 - Contact statuses use Sea Green for lead, Marigold for qualified and Coral for customer.
 - Midnight is the Won color, so revenue won and deals won sit together on the Midnight panel. Their charts are drawn in white and Sea Mist.
-- Each pipeline column has its stage's color behind its heading and a pale tint of it behind its cards.
+- Each pipeline column has its stage's color behind its heading and, behind its cards, a pale tint of it, or a deep shade in dark mode.
 - A stage, status or warning always has its name beside its color. Marigold and Coral are close, and the lighter colors are faint on white.
+
+### Color in dark mode
+
+| Use | Background | Text |
+|---|---|---|
+| Page | `#04232E` | Sea Mist `#CDD8DB` |
+| Panels, cards, dialogs | Black | Sea Mist |
+| Lists, calendars and chart details that open over a panel | `#0B3340` | Sea Mist |
+| Rows, buttons and choices while pointed at | `#164653`, or the page color for table rows | Sea Mist |
+| Selected filter or date | Sea Mist | Midnight |
+| Less important text | | `#A3B7BE` |
+| Links | | `#4FB9DC` |
+| Error text and late dates | | Raspberry `#EF476F` |
+| Edges of form fields | `#6F868F` | |
+
+These are the same in both modes: the menu, the dashboard's Won panel and its charts, the main button, information and problem messages, the delete button, and the "Late" and "Overdue" tags.
+
+**Stages** keep their light mode colors and text for column headings, tags, the stage control and charts, with one exception: Won's shape in the sales funnel is `#8FB3C1`, because Midnight is too faint on black. Contact statuses keep theirs too. Behind each pipeline column's cards is a deep, muted shade of its stage's color, with Sea Mist text:
+
+| New | Qualified | Proposal | Negotiation | Won | Lost |
+|---|---|---|---|---|---|
+| `#07463A` | `#4A3A17` | `#4F2D24` | `#0B4A63` | `#062F3D` | `#2C383C` |
+
+- **Contrast in dark mode:** the rule is the same, at least 4.5:1 for all text. Sea Mist, the less important text and links reach it on every background in the first table that they're used on. Raspberry measures 5.80:1 on black and 4.51:1 on the page, so it isn't used for text on the two lighter backgrounds.
+- Sea Green, Marigold and Coral are bright enough for small text on black and on the page, so they need no other shade there.
+- Shadows don't show on black, so a card that's pointed at or being dragged turns `#0B3340`, and its late date turns Sea Mist. The "Late" tag stays.
+- Scrollbars and the browser's own controls are dark too.
 
 ### Type
 
@@ -231,22 +268,23 @@ Messages appear at the bottom of the window, at most three at once, each with a 
 ### Style
 
 - Panels are rounded, with no outline, no colored edge on one side and no line across the top of the page. Spacing separates them. Pipeline cards show their stage through their column's color, not a colored stripe.
-- **Agreed exceptions to the brand's white panels:** the Midnight menu, the Midnight Won panel and the tinted pipeline columns. All other panels, and every card, are white.
+- **Agreed exceptions to the brand's panel colors:** the Midnight menu, the Midnight Won panel and the tinted pipeline columns, in both modes. All other panels, and every card, are white in light mode and black in dark mode.
 - Flat fills. At most one gradient on a screen.
 - Movement is short and only shows what changed. It's switched off for people who ask their computer for less motion.
 - Labels are short and in plain business English, with no exclamation marks.
-- Light mode only, designed for windows from 1280 to 1920 pixels wide.
+- Designed for windows from 1280 to 1920 pixels wide.
 
 ### Keyboard and screen readers
 
-- Everything can be reached and used with the keyboard, in a sensible order, with a clear outline on the selected item: Midnight, or Sea Mist on Midnight.
+- Everything can be reached and used with the keyboard, in a sensible order, with a clear outline on the selected item: Midnight in light mode, and Sea Mist on Midnight and everywhere in dark mode.
+- The light and dark mode button comes after the five sections, and screen readers are told what it does.
 - Dialogs keep the keyboard inside them, close with Esc, and return to where you were.
 - Each chart has a text table of its figures for screen readers.
 - Links that wrap in the dashboard's lists are 24 pixels apart, so each is easy to hit, as WCAG 2.2 asks.
 
 ### Chosen mockup
 
-The dashboard and pipeline match `docs/mockups/chosen.html`, with `chosen-dashboard.png` and `chosen-pipeline.png` beside it. It shows the look, not the behavior: where it and this spec differ, the spec wins. The other mockups in that folder are kept for reference only.
+The dashboard and pipeline match `docs/mockups/chosen.html`, with `chosen-dashboard.png` and `chosen-pipeline.png` beside it. It shows light mode only, and the look, not the behavior: where it and this spec differ, the spec wins. The other mockups in that folder are kept for reference only.
 
 ## Data
 
@@ -299,7 +337,7 @@ The ports and the database path can be changed with `ACCOUNTABLE_WEB_PORT`, `ACC
 | Charts | Recharts |
 | Pipeline drag and drop | `@hello-pangea/dnd` |
 | Dialogs, pickers, dates, messages | React Aria Components, with `@internationalized/date`, set to US English |
-| Styling | Tailwind CSS, with the colors above as named values |
+| Styling | Tailwind CSS, with the colors above as named values. Each mode's values are set in one place, and screens use only the names. |
 | Fonts | Fontsource packages |
 | Starting both parts together | `concurrently` |
 
@@ -348,7 +386,8 @@ With the sample data, every screen opens and every change shows in under a secon
 
 - Sign-in, user accounts, several people sharing the same data, or a record of who did what.
 - Running anywhere but the user's own computer.
-- Dark mode, or a layout for phones.
+- Following the device's own dark mode setting.
+- A layout for phones.
 - AI features.
 - Email, calendar or phone integrations.
 - Importing or exporting data.

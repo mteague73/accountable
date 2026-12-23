@@ -45,6 +45,7 @@
   - **Edits to `.env`,** tried in Claude Code with its edit, write, Bash and PowerShell tools. All were refused. A script that writes to `.env` without its name in the command isn't caught.
 - **CI added:** on Dec 21, 2026, in `.github/workflows/ci.yml`. At each push to any branch, GitHub looks for secrets in git's history, then runs `npm run check` on Linux. If that fails, the Playwright report is kept with the run. It hasn't run on GitHub yet: the first push will be its first run, and the first time the app runs on Linux.
 - **Improvement step added:** on Dec 21, 2026, in `docs/IMPROVE.md`. `AGENTS.md` says to follow it at Deploy, after the review fixes and before the merge. It hasn't been used on a change yet. No code changed.
+- **Dark mode, the spec:** on Dec 23, 2026, `docs/spec.md` was updated from `docs/changes/dark-mode/intent.md` to describe the product with dark mode, including its colors, whose contrast was worked out from the WCAG formula. Dark mode isn't built yet, so on this branch the spec is ahead of the code.
 
 ### Checked by hand on Dec 16, 2026
 
@@ -69,6 +70,7 @@
 
 ## Next
 
+- Dark mode: agree the spec, then write `docs/changes/dark-mode/plan.md`.
 - Push, and see that CI passes on GitHub.
 - Do the checks above that are left.
 
